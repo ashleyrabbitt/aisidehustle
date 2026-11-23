@@ -1,5 +1,7 @@
 import { articles, reviews } from './stories.mjs';
+import { directoryMeta } from './opportunities.mjs';
 export const magazineMeta = [
+  ...directoryMeta,
   ['/field-guide/pocket-product-workshop','Build a pocket product from one repeated task','Try a bakery preorder calculator and download a working product and offline worksheet.'],
   ['/guides','Side hustle guides','Practical guides to earning with AI.'],
   ['/program-reviews','Side hustle program reviews','Read the evidence behind creator programs.'],

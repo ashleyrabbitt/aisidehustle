@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 import { guideMeta } from './content.mjs';
 import { render } from './pages.mjs';
+import { currentProjects } from './editorial/remote-feed.mjs';
+import { remoteWorkPage } from './editorial/opportunities.mjs';
 
 export const guidePaths = [...guideMeta,...magazineMeta].map(([path])=>path);
 const pagePaths = new Set(['/',...guidePaths,...decisionPaths]);
@@ -18,11 +20,11 @@ const materialFiles=new Set([...files].filter(file=>/\.(xlsx|csv|zip)$/.test(fil
 const site={id:'aisidehustle',name:'AI Side Hustle',host:'aisidehustle.cc',accent:'#254d49',files:materialFiles};
 export function serveStudio(req,res,next){
   if(materialRoute(req.url,site)){
-    return handleMaterial(req,res,site).then(handled=>{if(!handled)serveContent(req,res,next);}).catch(next);
+    return handleMaterial(req,res,site).then(handled=>{if(!handled)return serveContent(req,res,next);}).catch(next);
   }
-  return serveContent(req,res,next);
+  return serveContent(req,res,next).catch(next);
 }
-function serveContent(req,res,next){
+async function serveContent(req,res,next){
   if(!['GET','HEAD'].includes(req.method))return next();
   const raw = req.url.split('?')[0];
   const path = raw.replace(/\/+$/,'') || '/';
@@ -44,7 +46,8 @@ function serveContent(req,res,next){
       res.writeHead(308,{Location:path+req.url.slice(raw.length)});res.end();return;
     }
     const params = new URLSearchParams(req.url.split('?').slice(1).join('?'));
-    body=(editorialPage(path,params) ?? render(path)).replace(/<a\b[^>]*>/gi,tag=>{
+    const page = path === '/remote-work' ? remoteWorkPage(await currentProjects()) : editorialPage(path,params) ?? render(path);
+    body=page.replace(/<a\b[^>]*>/gi,tag=>{
       const href=tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
       return href && materialFiles.has(href)?tag.replace(/\sdownload(?:=["'][^"']*["'])?(?=[\s>])/i,''):tag;
     });
