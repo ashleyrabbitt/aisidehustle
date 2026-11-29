@@ -23,7 +23,7 @@ test('the guide and every local download work with only Node installed', async t
     for(const [,url] of html.matchAll(/(?:src|href)="(\/studio-assets\/[^"]+)"/g))assets.add(url);
   }
   for(const url of assets){
-    if (/\\.(csv|xlsx|zip)$/.test(url) || url.endsWith('/pocket-product-worksheet.html') || url.endsWith('/lovable-client-library-brief.txt')) {
+    if (/\.(csv|xlsx|zip|pdf)$/.test(url) || url.endsWith('/pocket-product-worksheet.html') || url.endsWith('/lovable-client-library-brief.txt')) {
       const gate=await fetch(origin+url,{redirect:'manual'});
       assert.equal(gate.status,303,url);
       assert.equal(new URL(gate.headers.get('location'),origin).searchParams.get('file'),url);

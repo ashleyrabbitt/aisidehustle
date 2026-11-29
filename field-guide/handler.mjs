@@ -12,10 +12,10 @@ import { remoteWorkPage } from './editorial/opportunities.mjs';
 
 export const guidePaths = [...guideMeta,...magazineMeta].map(([path])=>path);
 const pagePaths = new Set(['/',...guidePaths,...decisionPaths]);
-const files = new Set(['bakery-preorders.webp','pocket-workshop.css','pocket-workshop.js','bakery-pickup-planner.xlsx','plan-sync.js','vendor/supabase-2.119.1.js','vendor/Supabase-LICENSE.txt','hero.webp','studio.webp','games.webp','testing.webp','editorial.css','earnings.js','brand.svg','florist.webp','pet.webp','market.webp','dm-sans.ttf','font-license.txt','studio.js','studio.css','florist-quote-brief.csv','pet-visit-handoff.csv','market-restock.csv','offer-test-log.csv',
+const files = new Set(['workshop-listing-practice.pdf','bakery-preorders.webp','pocket-workshop.css','pocket-workshop.js','bakery-pickup-planner.xlsx','plan-sync.js','vendor/supabase-2.119.1.js','vendor/Supabase-LICENSE.txt','hero.webp','studio.webp','games.webp','testing.webp','editorial.css','earnings.js','brand.svg','florist.webp','pet.webp','market.webp','dm-sans.ttf','font-license.txt','studio.js','studio.css','florist-quote-brief.csv','pet-visit-handoff.csv','market-restock.csv','offer-test-log.csv',
   'skills/finder.css','skills/finder.js','skills/files/client-scope.zip','skills/files/sample-delivery.zip','skills/files/niche-product-brief.zip']);
-const types = {'.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.zip':'application/zip','.webp':'image/webp','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8','.csv':'text/csv; charset=utf-8'};
-const materialFiles=new Set([...files].filter(file=>/\.(xlsx|csv|zip)$/.test(file)||file==='lovable-client-library-brief.txt')
+const types = {'.pdf':'application/pdf','.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.zip':'application/zip','.webp':'image/webp','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8','.csv':'text/csv; charset=utf-8'};
+const materialFiles=new Set([...files].filter(file=>/\.(xlsx|csv|zip|pdf)$/.test(file)||file==='lovable-client-library-brief.txt')
   .concat('pocket-product-worksheet.html').map(file=>'/studio-assets/'+file));
 const site={id:'aisidehustle',name:'AI Side Hustle',host:'aisidehustle.cc',accent:'#254d49',files:materialFiles};
 export function serveStudio(req,res,next){
@@ -40,7 +40,7 @@ async function serveContent(req,res,next){
     body = readFileSync(new URL('./assets/'+name,import.meta.url));
     res.setHeader('Content-Type',types[extname(name)]);
     res.setHeader('Cache-Control','public, max-age=300, must-revalidate');
-    if(name.endsWith('.csv') || name.endsWith('.zip') || name.endsWith('.xlsx'))res.setHeader('Content-Disposition','attachment; filename="'+name.split('/').pop()+'"');
+    if(name.endsWith('.csv') || name.endsWith('.zip') || name.endsWith('.xlsx') || name.endsWith('.pdf'))res.setHeader('Content-Disposition','attachment; filename="'+name.split('/').pop()+'"');
   } else if(pagePaths.has(path)){
     if(raw!==path && path!=='/'){
       res.writeHead(308,{Location:path+req.url.slice(raw.length)});res.end();return;

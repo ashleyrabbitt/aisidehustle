@@ -1,3 +1,4 @@
+import { pilotPath, lessonPath, pilotPage, pilotLesson } from './first-pilot.mjs';
 import { shell } from './editorial/shared.mjs';
 import { examples, guideMeta, newsletter, routes, workflows } from './content.mjs';
 
@@ -76,9 +77,10 @@ function sellPage(){
  <section class="math"><div><div class="kicker"><span></span> WORKED EARNINGS EXAMPLE</div><h2>Know what a sale leaves you.</h2><p>Suppose five buyers each pay $15, one receives a full refund, fees total $5 and direct costs total $4. Four hours went into making and supporting this edition.</p></div><div class="receipt"><div><span>5 sales × $15</span><b>$75</b></div><div><span>Refund, fees and direct costs</span><b>−$24</b></div><div><span>Contribution before tax and overhead</span><b>$51</b></div><div><span>Contribution per hour</span><b>$12.75</b></div></div></section>
  <h2>Decide whether it can grow.</h2><p class="measure">Track collected sales, repeat buyers, refunds, support minutes and time spent finding each buyer. A reusable template can make the second delivery faster. Reinvest only after you know how much a sale contributes and which channel brings buyers back.</p><a class="button dark" href="${A}offer-test-log.csv" download data-action="sample_download">Download the test log ↓</a>
  ${prompt('Draft a permission-based invitation','Write a short invitation to a buyer who agreed to see my sample. Use this buyer, task, preview link, price and file format. Ask one question about their last attempt. Leave out testimonials, earnings claims or urgency that I did not supply.')}
+ <h2>Testing a service?</h2><p><a href="${pilotPath}">Practice your first paid pilot</a> with a fictional workshop brief and a buyer acceptance test.</p>
  ${next('Choose your next experiment.','Keep the question that earned a real reply and use it to sharpen your next sample.',routes.find+'#brief','Update my brief')}</div>`;
 }
-const pageBodies = new Map([[routes.skills,renderLibrary],[routes.find,findPage],[routes.build,buildPage],[routes.agents,agentsPage],[routes.sell,sellPage]]);
+const pageBodies = new Map([[pilotPath,pilotPage],[lessonPath,pilotLesson],[routes.skills,renderLibrary],[routes.find,findPage],[routes.build,buildPage],[routes.agents,agentsPage],[routes.sell,sellPage]]);
 export function render(path) {
  if (path==='/field-guide') return shell(path,'Digital product field guide','Find a niche, make a small digital product and test it with real buyers. Free editable samples and step-by-step AI workflows.',home());
  const meta=guideMeta.find(([url])=>url===path);
