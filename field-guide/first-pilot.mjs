@@ -26,7 +26,7 @@ export function pilotPage() {
 export function pilotLesson() {
   return `<div class="guide-intro"><div class="wrap"><a class="back" href="${pilotPath}">← First Paid Pilot Kit</a><h1>Would you send this workshop listing?</h1><p>A source-checking exercise for a freelancer preparing an organizer’s first draft. All people, details and messages in this exercise are fictional.</p></div></div>
   <article class="wrap reading"><h2>Read the two messages</h2>
-  <p><strong>Organizer’s brief, version 1.</strong> Paper Lantern Studio. June 12, 6–7 p.m., Room B, Cedar Hall. Admission is $18 per person including materials. Reserve by emailing the studio.</p>
+  <p><strong>Organizer’s brief, version 1.</strong> Paper Lantern Studio will teach participants to make a paper lantern. June 12, 6–7 p.m., Room B, Cedar Hall. Admission is $18 per person including materials. Reserve by emailing the studio.</p>
   <p><strong>Organizer’s correction.</strong> “Please change Room B to Room C. All other confirmed details stand.” A volunteer also calls the venue wheelchair accessible. The organizer has yet to verify that detail.</p>
   <h2>Make the handoff decision</h2>
   <p>Draft the listing in three sentences. Underline each fact you can trace to the brief. Circle anything that depends on a correction or needs a reply. Could a reader use your copy to reserve a place right now?</p>
