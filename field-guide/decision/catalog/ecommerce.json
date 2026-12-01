@@ -2004,7 +2004,7 @@
   {
     "id": "etsy-digital-downloads",
     "title": "Etsy Printables Empire",
-    "description": "Sell digital downloads on Etsy — printables, templates, planners, wall art, SVGs — created with AI in minutes. Zero inventory, zero shipping, instant delivery. Stack hundreds of listings and let SEO + Etsy ads bring traffic 24/7. Pure passive income at scale.",
+    "description": "Design one downloadable file for a buyer who has a recurring task. A home baker’s order pickup planner is the worked example. Use AI to draft the layout, check the print and download yourself, and count design, fees and support time when setting a price.",
     "difficulty": "beginner",
     "startupCost": "$50-$200",
     "timeCommitment": "8-15 hours/week",
@@ -2028,21 +2028,19 @@
     "budgetMax": 200,
     "weeklyMin": 8.0,
     "steps": [
-      "Pick a profitable digital niche (wedding, planners, kids, wall art, business templates)",
-      "Use eRank to find low-competition high-search keywords",
-      "Create 10-20 designs with Midjourney + Canva",
-      "List with AI-optimized SEO titles, tags, and descriptions",
-      "Stack listings (target 100+) and let Etsy ads + SEO compound"
+      "Pick one repeat task and a buyer you can reach.",
+      "Draft a single page with fictional orders and compare the totals with the source.",
+      "Print a copy and open the download on a phone. Fix clipping, unreadable fields and ambiguous instructions.",
+      "Watch a buyer use the sheet and ask if they will buy it at the test price.",
+      "Track fees, setup time and support time before deciding whether to add a second listing."
     ],
     "audience": {
-      "role": "Aspiring digital seller",
-      "industry": "Etsy / digital products",
+      "role": "Home bakers who take preorders",
+      "industry": "Small food businesses and market vendors",
       "painPoints": [
-        "Cannot draw or design from scratch — thought design was gatekept",
-        "Overwhelmed by Etsy SEO — what tags, what title, why this matters",
-        "Fear of saturation — is it too late for printables?",
-        "No clear path from 0 listings to a real shop",
-        "Designs take forever in Canva — wants to scale"
+        "Pickup times and orders are split across messages and handwritten lists.",
+        "The baker has to recalculate quantities after a change.",
+        "A helper needs a readable pickup sheet on market day."
       ]
     },
     "customerPlan": {
@@ -2052,12 +2050,12 @@
         "Communities",
         "Content Marketing"
       ],
-      "launchStrategy": "Etsy is the channel. Win SEO (titles, tags, descriptions) + Etsy ads. Pinterest is the secondary channel — every pinnable listing image drives free traffic. Avoid the trap of perfecting one shop — go wide with 100+ listings.",
+      "launchStrategy": "Ask a baker to show you their last pickup list. Build one page for the point where they lost time, test the file on their device and offer it at a specific price. Consider a second product after a buyer uses the first.",
       "firstCustomerTactics": [
-        "Use eRank to find keywords with high search volume + low competition (sweet spot under 10K listings)",
-        "Stack 13 tags per listing covering exact-match + long-tail variants",
-        "Pin every listing to Pinterest with rich pin SEO",
-        "Engage in seller communities (Reddit r/Etsy, Etsy forums) for visibility + feedback"
+        "Ask one baker you can reach for a short walkthrough of a recent pickup.",
+        "Show an example page with fictional orders and observe whether they can complete a pickup unaided.",
+        "State the price, file format and print size. Record their decision and the reason.",
+        "Use the buyer’s own words to write a listing and show a legible preview of the actual file."
       ],
       "contentIdeas": [
         "Etsy shop walk-throughs / behind-the-scenes",
