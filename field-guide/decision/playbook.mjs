@@ -76,7 +76,7 @@ export function decisionPage(path,params) {
   const opt={workspace:true,style:OPPORTUNITY_STYLES};
   let title,description,body;
   if(path==='/working-session'){title='Side hustle working session with Ashley';description='Scope and test an AI-assisted offer with Ashley.';body=workingSessionBody();opt.style+=SESSION_STYLES;}
-  else if(path==='/side-hustles'){title='Side hustle idea directory';description='Compare 77 ideas by skill, cost, experience and weekly hours.';body=opportunityIndex();}
+  else if(path==='/side-hustles'){title='Side hustle idea directory';description=`Compare ${playbooks.length} ideas by skill, cost, experience and weekly hours.`;body=opportunityIndex();}
   else if(path==='/assessment/side-hustle'){title='Find a side hustle that fits';description='Compare three ideas with reasons and tradeoffs.';body=matcherBody(CATEGORIES);}
   else if(path==='/my-side-hustles'){title='My saved side hustle plans';description='Reopen, download or restore your saved local plans.';body=savedPlansBody();}
   else if(path==='/tools/first-offer'){title='Build your first AI-assisted offer';description='Prepare an offer, sample and follow-up.';body=offerBuilderBody(SIDEHUSTLE_CATALOG.find(x=>x.id===params.get('hustle')));opt.style+=OFFER_STYLES;}
