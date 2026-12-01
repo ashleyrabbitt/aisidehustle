@@ -19,7 +19,7 @@ export function workspaceBrowser(createDraft = () => null, track = () => {}, own
       }
       const prospects = Array.isArray(plan.prospects) ? plan.prospects.slice(0,50).filter(p=>p && typeof p.name==='string').map(p=>({
         name:p.name.slice(0,100),
-        stage:['identified','contacted','replied','offer','won','closed'].includes(p.stage)?p.stage:'identified',
+        stage:['identified','contacted','replied','shown','offer','won','declined','closed'].includes(p.stage)?p.stage:'identified',
         channel:['Undecided','Referral','Email','LinkedIn','Community','Marketplace','In person','Other'].includes(p.channel)?p.channel:'Undecided',
         followup:typeof p.followup==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.followup)?p.followup:'',
         note:typeof p.note==='string'?p.note.slice(0,500):'',
@@ -97,11 +97,18 @@ export function workspaceBrowser(createDraft = () => null, track = () => {}, own
     };
     const snapshot = () => ({fields:Object.fromEntries(fields.map(el=>[el.name,el.value])),done:checks.filter(c=>c.checked).map(c=>Number(c.dataset.step)),prospects});
     capturePlan = () => { plans[id]=snapshot(); };
-    const persist = () => { const isNew=!plans[id];capturePlan();save();progress();if(isNew)track('plan_started',id); };
+    let started = Boolean(prior);
+    const persist = () => {
+      capturePlan();
+      const saved = save();
+      progress();
+      if(saved && !started){started=true;track('plan_started',id);}
+      return saved;
+    };
     checks.forEach(el=>el.addEventListener('change',()=>{if(el.checked)track('step_completed',id,Number(el.dataset.step));}));
     form.addEventListener('input',persist);
     form.addEventListener('submit',event=>event.preventDefault());
-    document.getElementById('save-plan').addEventListener('click',persist);
+    document.getElementById('save-plan').addEventListener('click',()=>{if(persist() && (plans[id].fields.offer.trim() || plans[id].fields.deliverable.trim()))track('offer_saved',id);});
     document.getElementById('download-plan').addEventListener('click',()=>{
       const p=snapshot();
       const lines=['# '+data.hustle.title+' — my first-customer plan','https://aisidehustle.cc/side-hustles/'+id,'',...fields.map(el=>el.dataset.label+': '+p.fields[el.name]),'',...checks.map((el,i)=>(el.checked?'[x] ':'[ ] ')+data.steps[i].title+'\n'+data.steps[i].text),'','PROSPECTS',...prospects.map(p=>p.name+' | '+p.stage+' | '+p.channel+' | Follow up: '+p.followup+'\n'+p.note)];
@@ -109,6 +116,26 @@ export function workspaceBrowser(createDraft = () => null, track = () => {}, own
       track('plan_downloaded',id);
       say('Starter plan downloaded.');
     });
+    const transferPanel = document.getElementById('cameron');
+    const transferForm = document.getElementById('cameron-form');
+    if (transferForm && transferPanel) {
+      let customized = false;
+      const prepare = () => {
+        if (customized) return;
+        const f = snapshot().fields;
+        for (const [key,value] of Object.entries({
+          customer:f.audience, problem:f.problem, deliverable:f.deliverable || f.offer,
+          audienceAccess:'', nextMove:'Show the sample to one potential buyer and ask them to try it.'
+        })) transferForm.elements.namedItem(key).value = (value || '').slice(0,1500);
+        const price = (f.price || '').trim().match(/^(?:USD\s*|\$)?(\d+(?:\.\d{1,2})?)(?:\s*USD)?$/i);
+        transferForm.elements.price.value = price ? price[1] : '';
+      };
+      transferForm.addEventListener('input',()=>{customized=true;});
+      transferPanel.addEventListener('toggle',()=>{if(transferPanel.open)prepare();});
+      const openFromLink = () => { if(location.hash==='#cameron'){transferPanel.open=true;prepare();} };
+      window.addEventListener('hashchange',openFromLink);
+      openFromLink();
+    }
     const kitButton=document.getElementById('draft-customer-kit');
     let pendingDraft=null;
     const applyDraft=()=>{
@@ -147,7 +174,7 @@ export function workspaceBrowser(createDraft = () => null, track = () => {}, own
       catch {input.focus();input.select();say('Select and copy the highlighted text.');}
     }));
     const prospectList=document.getElementById('prospect-list');
-    const stageNames={identified:'To contact',contacted:'Contacted',replied:'Replied',offer:'Offer sent',won:'Paid customer',closed:'Closed / not a fit'};
+    const stageNames={identified:'To contact',contacted:'Contacted',replied:'Replied',shown:'Sample shown to buyer',offer:'Offer sent',won:'Paid customer',declined:'Buyer declined',closed:'Closed / not a fit'};
     const element=(tag,text)=>{const node=document.createElement(tag);node.textContent=text||'';return node;};
     const renderSummary=()=>{
       const summary=document.getElementById('prospect-summary');if(!summary)return;
@@ -163,7 +190,7 @@ export function workspaceBrowser(createDraft = () => null, track = () => {}, own
         for(const [key,label,options] of [['stage','Stage',stageNames],['channel','Channel',Object.fromEntries(['Undecided','Referral','Email','LinkedIn','Community','Marketplace','In person','Other'].map(s=>[s,s]))]]){
           const wrapper=element('label',label+' for '+prospect.name);const select=element('select');
           for(const [value,text] of Object.entries(options)){const option=element('option',text);option.value=value;select.append(option);}select.value=prospect[key];
-          select.addEventListener('change',()=>{prospect[key]=select.value;persist();renderSummary();if(key==='stage'&&select.value==='won')track('first_customer',id);});wrapper.append(select);grid.append(wrapper);
+          select.addEventListener('change',()=>{prospect[key]=select.value;const saved=persist();renderSummary();if(saved && key==='stage'){if(select.value==='shown')track('sample_shown',id);if(['won','declined'].includes(select.value))track('buyer_decision',id);if(select.value==='won')track('first_customer',id);}});wrapper.append(select);grid.append(wrapper);
         }
         const follow=element('label','Follow-up date for '+prospect.name);const date=element('input');date.type='date';date.value=prospect.followup;date.addEventListener('input',()=>{prospect.followup=date.value;persist();});follow.append(date);grid.append(follow);card.append(grid);
         const label=element('label','Evidence / next action for '+prospect.name);const note=element('textarea');note.rows=2;note.maxLength=500;note.value=prospect.note;note.addEventListener('input',()=>{prospect.note=note.value;persist();});label.append(note);card.append(label);
@@ -204,7 +231,7 @@ export function workspaceBrowser(createDraft = () => null, track = () => {}, own
       const title=document.createElement('h2');const a=document.createElement('a');a.href='/start/'+item.id;a.textContent=item.title;title.append(a);
       const p=document.createElement('p');p.textContent=plans[item.id].done.length+' of 7 steps complete · '+plans[item.id].prospects.length+' prospects · '+plans[item.id].prospects.filter(p=>p.stage==='won').length+' paid customers recorded';
       const open=document.createElement('a');open.href='/start/'+item.id;open.className='btn';open.textContent='Continue your plan →';
-      li.append(title,p,open);savedList.append(li);
+      const launch=document.createElement('a');launch.href='/start/'+item.id+'#cameron';launch.textContent='Launch with Cameron →';li.append(title,p,open,launch);savedList.append(li);
     }
   };
   renderSaved();
