@@ -5,7 +5,7 @@ import { decisionPage } from './decision/playbook.mjs';
 import { rankHustles } from './decision/sidehustleJourney.js';
 
 test('all source templates provide readable local guides, editable starters and the original browser storage key',()=>{
-  assert.equal(new Set(playbooks.map(t=>t.id)).size,77);
+  assert.equal(new Set(playbooks.map(t=>t.id)).size,81);
   let tasks=0, scenarios=0;
   for(const t of playbooks){
     const page=decisionPage('/side-hustles/'+t.id,new URLSearchParams());
@@ -18,7 +18,7 @@ test('all source templates provide readable local guides, editable starters and 
     tasks+=t.phases.reduce((n,p)=>n+p.tasks.length,0);
     scenarios+=(t.resources.decisionTrees||[]).length;
   }
-  assert.equal(tasks,1168);assert.equal(scenarios,93);
+  assert.equal(tasks,1192);assert.equal(scenarios,97);
 });
 test('fit reasons exclude filler words and shortest paths do not imply verified income',()=>{
   const ranked=rankHustles(SIDEHUSTLE_CATALOG,{skills:'writing and editing',budget:100,hours:5,experience:'beginner'});

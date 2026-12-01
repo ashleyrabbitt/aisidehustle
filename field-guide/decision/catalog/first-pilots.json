@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "vendor-run-sheet",
+    "title": "Market Vendor Setup Sheets",
+    "description": "Turn scattered vendor confirmations into a printable arrival schedule and a short list of decisions the market organizer still needs to make.",
+    "difficulty": "beginner",
+    "startupCost": "$0-$20",
+    "timeCommitment": "3-6 hours/week",
+    "skills": [
+      "Organization",
+      "Event operations",
+      "Spreadsheet editing"
+    ],
+    "tools": [
+      "Google Sheets",
+      "An AI chat"
+    ],
+    "category": "Freelance services",
+    "categoryId": "services",
+    "budgetMin": 0,
+    "budgetMax": 20,
+    "weeklyMin": 3,
+    "timeToStart": "2-7 days",
+    "personalityTags": [
+      "analytical",
+      "social"
+    ],
+    "steps": [
+      "Three-row setup sheet with a question column",
+      "Marked-up print proof",
+      "One printable setup sheet for a single market, an editable source sheet and an unresolved-items list.",
+      "Repeat booking or a documented reason to stop"
+    ],
+    "audience": {
+      "role": "Local market organizers and volunteer event managers",
+      "painPoints": [
+        "The arrival window in the vendor email differs from the organizer’s sheet.",
+        "Volunteers send vendors to a booth that was only requested."
+      ]
+    },
+    "customerPlan": {
+      "primaryChannels": [
+        "Local craft markets",
+        "Organizer referrals"
+      ],
+      "launchStrategy": "Start with one small market where you can speak to the person making booth assignments.",
+      "firstCustomerTactics": [
+        "Ask for a redacted version of the last setup sheet and two changes that came in late.",
+        "Show two fictional rows and ask which questions a volunteer would still need answered at the gate. Offer one date and one revision."
+      ],
+      "contentIdeas": [
+        "Willow Soap | B4 | 8:15 confirmed. Pine Prints | B7 assigned | arrival unconfirmed."
+      ]
+    },
+    "offers": [
+      {
+        "name": "One small market",
+        "price": "$45 trial price to test",
+        "features": [
+          "Up to 12 vendors",
+          "One organizer review before the agreed cutoff"
+        ]
+      },
+      {
+        "name": "Second market date",
+        "price": "$30 trial price to test",
+        "features": [
+          "Reuse an approved layout",
+          "Up to 12 updated rows"
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "name": "Make a sample",
+        "duration": "One evening",
+        "description": "You need to tell the difference between a request, an assignment and a confirmation.",
+        "tasks": [
+          {
+            "title": "Create the smallest useful version",
+            "description": "Write three fictional vendor messages. Include a changed booth and an arrival time nobody supplied. Turn them into one row per vendor.",
+            "deliverable": "Three-row setup sheet with a question column",
+            "aiAssisted": true,
+            "tools": [
+              "Google Sheets",
+              "An AI chat"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Run a manual check",
+            "description": "Match each booth and time to the latest organizer-approved note. Print the sheet and locate two vendors by name.",
+            "deliverable": "Marked-up print proof",
+            "aiAssisted": false,
+            "tools": [
+              "Google Sheets"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      },
+      {
+        "name": "Find a pilot buyer",
+        "duration": "Two short sessions",
+        "description": "Start with one small market where you can speak to the person making booth assignments.",
+        "tasks": [
+          {
+            "title": "Observe the current task",
+            "description": "Ask for a redacted version of the last setup sheet and two changes that came in late.",
+            "deliverable": "The arrival window in the vendor email differs from the organizer’s sheet. — verified or crossed off after a conversation",
+            "aiAssisted": false,
+            "tools": [
+              "Google Sheets"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Offer a bounded trial",
+            "description": "Show two fictional rows and ask which questions a volunteer would still need answered at the gate. Offer one date and one revision.",
+            "deliverable": "One printable setup sheet for a single market, an editable source sheet and an unresolved-items list.",
+            "aiAssisted": false,
+            "tools": [
+              "Google Sheets"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      },
+      {
+        "name": "Deliver and review",
+        "duration": "One pilot",
+        "description": "Agree on the source of truth and a cutoff for changes.",
+        "tasks": [
+          {
+            "title": "Prepare the buyer’s copy",
+            "description": "Give the organizer an editable sheet, a dated print copy and a list of unanswered questions. Get their sign-off before volunteers receive it.",
+            "deliverable": "Willow Soap | B4 | 8:15 confirmed. Pine Prints | B7 assigned | arrival unconfirmed.",
+            "aiAssisted": true,
+            "tools": [
+              "Google Sheets",
+              "An AI chat"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Decide whether to repeat",
+            "description": "After setup, ask which row triggered a call. Record correction minutes and whether the organizer wants the next date.",
+            "deliverable": "Repeat booking or a documented reason to stop",
+            "aiAssisted": false,
+            "tools": [
+              "Google Sheets"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      }
+    ],
+    "resources": {
+      "whatItTakes": "You need to tell the difference between a request, an assignment and a confirmation.",
+      "whereTheyFail": "Treating the newest vendor request as the final booth assignment.",
+      "theDip": "If organizers already export reliable schedules, ask what still goes wrong at setup. Pause if nobody can describe a recurring problem.",
+      "recommendedAiTeam": [
+        {
+          "personaId": "schedule-drafter",
+          "firstTask": "Using these redacted notes, return vendor, assigned booth, confirmed arrival and source phrase. Mark requests separately. Leave missing times unconfirmed.",
+          "why": "Fewer retyped fields."
+        },
+        {
+          "personaId": "conflict-reviewer",
+          "firstTask": "Compare each row with the dated messages. Flag conflicting assignments, missing times and duplicate booths. Explain the evidence for each flag.",
+          "why": "A second pass can surface collisions before printing."
+        }
+      ],
+      "aiPrompts": [
+        {
+          "task": "Schedule drafter",
+          "prompt": "Using these redacted notes, return vendor, assigned booth, confirmed arrival and source phrase. Mark requests separately. Leave missing times unconfirmed."
+        },
+        {
+          "task": "Conflict reviewer",
+          "prompt": "Compare each row with the dated messages. Flag conflicting assignments, missing times and duplicate booths. Explain the evidence for each flag."
+        }
+      ],
+      "decisionTrees": [
+        {
+          "question": "When should a row go on the printed sheet?",
+          "options": [
+            {
+              "choice": "Confirmed",
+              "pickIf": "The organizer has approved the assignment.",
+              "nextStep": "Add the source date and include it."
+            },
+            {
+              "choice": "Open question",
+              "pickIf": "Two booths conflict or an arrival is missing.",
+              "nextStep": "Ask one specific question and mark the field pending."
+            }
+          ]
+        }
+      ],
+      "toolComparisons": [
+        {
+          "category": "Starter tools",
+          "recommendation": "Use tools you already have for the first sample. Include any usage charges in the price test.",
+          "options": [
+            {
+              "name": "Google Sheets",
+              "bestFor": "Sorting by time and printing a one-page schedule"
+            },
+            {
+              "name": "An AI chat",
+              "bestFor": "Extracting facts from redacted vendor notes"
+            }
+          ]
+        }
+      ],
+      "launchReadinessChecklist": {
+        "toolsAndSubscriptions": [
+          {
+            "item": "Three-row setup sheet with a question column",
+            "why": "Write three fictional vendor messages. Include a changed booth and an arrival time nobody supplied. Turn them into one row per vendor."
+          },
+          {
+            "item": "Marked-up print proof",
+            "why": "Match each booth and time to the latest organizer-approved note. Print the sheet and locate two vendors by name."
+          },
+          {
+            "item": "Buyer handoff",
+            "why": "Give the organizer an editable sheet, a dated print copy and a list of unanswered questions. Get their sign-off before volunteers receive it."
+          }
+        ]
+      },
+      "productScaffold": {
+        "customer": "Local market organizers and volunteer event managers",
+        "deliverable": "One printable setup sheet for a single market, an editable source sheet and an unresolved-items list.",
+        "workedExample": "Willow Soap | B4 | 8:15 confirmed. Pine Prints | B7 assigned | arrival unconfirmed.",
+        "acceptanceCheck": "Match each booth and time to the latest organizer-approved note. Print the sheet and locate two vendors by name.",
+        "handoff": "Give the organizer an editable sheet, a dated print copy and a list of unanswered questions. Get their sign-off before volunteers receive it."
+      },
+      "commonMistakes": [
+        {
+          "mistake": "Treating the newest vendor request as the final booth assignment.",
+          "why": "Volunteers send vendors to a booth that was only requested.",
+          "prevention": "Match each booth and time to the latest organizer-approved note. Print the sheet and locate two vendors by name."
+        }
+      ],
+      "routine": [
+        {
+          "when": "Before each pilot",
+          "what": "Ask for a redacted version of the last setup sheet and two changes that came in late."
+        },
+        {
+          "when": "At delivery",
+          "what": "Give the organizer an editable sheet, a dated print copy and a list of unanswered questions. Get their sign-off before volunteers receive it."
+        },
+        {
+          "when": "After the buyer uses it",
+          "what": "After setup, ask which row triggered a call. Record correction minutes and whether the organizer wants the next date."
+        }
+      ]
+    }
+  },
+  {
+    "id": "family-story-editor",
+    "title": "Family Audio Keepsake Editor",
+    "description": "Help a family turn one recorded memory into a short, listenable chapter with a checked transcript and a private delivery.",
+    "difficulty": "beginner",
+    "startupCost": "$0-$35",
+    "timeCommitment": "3-7 hours/week",
+    "skills": [
+      "Audio editing",
+      "Listening",
+      "Writing"
+    ],
+    "tools": [
+      "Audacity",
+      "A transcription tool approved by the speaker"
+    ],
+    "category": "Creative work",
+    "categoryId": "creative",
+    "budgetMin": 0,
+    "budgetMax": 35,
+    "weeklyMin": 3,
+    "timeToStart": "2-7 days",
+    "personalityTags": [
+      "creative",
+      "social"
+    ],
+    "steps": [
+      "A 45-second preview with matching transcript",
+      "Speaker-approved edit list",
+      "A three-to-five-minute audio chapter, checked transcript and one round of speaker corrections.",
+      "Playback confirmation and permission for the next chapter"
+    ],
+    "audience": {
+      "role": "Families planning a milestone birthday or reunion",
+      "painPoints": [
+        "A long phone recording is hard to share at a gathering.",
+        "An automatic transcript can mishear family names or change the speaker’s meaning."
+      ]
+    },
+    "customerPlan": {
+      "primaryChannels": [
+        "Personal introductions",
+        "Local family photographers"
+      ],
+      "launchStrategy": "Ask a family photographer if one client has requested an audio keepsake. Show a sample you recorded yourself.",
+      "firstCustomerTactics": [
+        "Ask the storyteller which memory they want kept and who may hear it. Agree on transcription tools, storage and deletion before taking a recording.",
+        "Play a 45-second before-and-after excerpt using your own voice. Ask the buyer whether they would commission one chapter."
+      ],
+      "contentIdeas": [
+        "Chapter 1, The Blue Kitchen | 03:40 MP3 | reviewed transcript | private link for the birthday organizer."
+      ]
+    },
+    "offers": [
+      {
+        "name": "Single memory",
+        "price": "$65 trial price to test",
+        "features": [
+          "Up to 15 minutes of supplied audio",
+          "One private listening copy and transcript"
+        ]
+      },
+      {
+        "name": "Two chapters",
+        "price": "$110 trial price to test",
+        "features": [
+          "Up to 30 minutes of supplied audio",
+          "Two edited chapters and one review"
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "name": "Make a sample",
+        "duration": "One evening",
+        "description": "This suits an editor who can preserve a person’s pauses and phrasing.",
+        "tasks": [
+          {
+            "title": "Create the smallest useful version",
+            "description": "Record yourself describing a familiar place. Cut repeated setup, keep one memorable phrase and transcribe a minute.",
+            "deliverable": "A 45-second preview with matching transcript",
+            "aiAssisted": true,
+            "tools": [
+              "Audacity",
+              "A transcription tool approved by the speaker"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Run a manual check",
+            "description": "Listen to the source and edit side by side. Ask the speaker to confirm names, dates and every substantive cut.",
+            "deliverable": "Speaker-approved edit list",
+            "aiAssisted": false,
+            "tools": [
+              "Audacity"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      },
+      {
+        "name": "Find a pilot buyer",
+        "duration": "Two short sessions",
+        "description": "Ask a family photographer if one client has requested an audio keepsake. Show a sample you recorded yourself.",
+        "tasks": [
+          {
+            "title": "Observe the current task",
+            "description": "Ask the storyteller which memory they want kept and who may hear it. Agree on transcription tools, storage and deletion before taking a recording.",
+            "deliverable": "A long phone recording is hard to share at a gathering. — verified or crossed off after a conversation",
+            "aiAssisted": false,
+            "tools": [
+              "Audacity"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Offer a bounded trial",
+            "description": "Play a 45-second before-and-after excerpt using your own voice. Ask the buyer whether they would commission one chapter.",
+            "deliverable": "A three-to-five-minute audio chapter, checked transcript and one round of speaker corrections.",
+            "aiAssisted": false,
+            "tools": [
+              "Audacity"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      },
+      {
+        "name": "Deliver and review",
+        "duration": "One pilot",
+        "description": "Agree who can approve the edit and how long you will retain the source.",
+        "tasks": [
+          {
+            "title": "Prepare the buyer’s copy",
+            "description": "Share a private preview. After approval, deliver an MP3 and transcript in the agreed format, test playback on the recipient’s phone and follow your deletion agreement.",
+            "deliverable": "Chapter 1, The Blue Kitchen | 03:40 MP3 | reviewed transcript | private link for the birthday organizer.",
+            "aiAssisted": true,
+            "tools": [
+              "Audacity",
+              "A transcription tool approved by the speaker"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Decide whether to repeat",
+            "description": "Ask which moment they replayed. Log editing and review time before pricing another chapter.",
+            "deliverable": "Playback confirmation and permission for the next chapter",
+            "aiAssisted": false,
+            "tools": [
+              "Audacity"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      }
+    ],
+    "resources": {
+      "whatItTakes": "This suits an editor who can preserve a person’s pauses and phrasing.",
+      "whereTheyFail": "Smoothing a recollection until it sounds like someone else.",
+      "theDip": "If an hour of source audio takes too long to review, shorten the input limit and quote the next job after timing a sample.",
+      "recommendedAiTeam": [
+        {
+          "personaId": "transcript-editor",
+          "firstTask": "Use the authorized transcript and timestamps. Suggest cuts to repetitions, quoting the exact start and end words. Preserve uncertainty, names and the speaker’s phrasing.",
+          "why": "Cuts are easy to check against the recording."
+        },
+        {
+          "personaId": "continuity-reviewer",
+          "firstTask": "Compare the edited transcript with the original. List changes in meaning, chronology or speaker identity with timestamps. Flag every uncertain proper name.",
+          "why": "The storyteller can resolve uncertain details."
+        }
+      ],
+      "aiPrompts": [
+        {
+          "task": "Transcript editor",
+          "prompt": "Use the authorized transcript and timestamps. Suggest cuts to repetitions, quoting the exact start and end words. Preserve uncertainty, names and the speaker’s phrasing."
+        },
+        {
+          "task": "Continuity reviewer",
+          "prompt": "Compare the edited transcript with the original. List changes in meaning, chronology or speaker identity with timestamps. Flag every uncertain proper name."
+        }
+      ],
+      "decisionTrees": [
+        {
+          "question": "What should happen to an unclear name?",
+          "options": [
+            {
+              "choice": "Ask the speaker",
+              "pickIf": "The word matters to the story.",
+              "nextStep": "Mark its timecode and ask privately."
+            },
+            {
+              "choice": "Keep the audio",
+              "pickIf": "The speaker prefers the original phrasing.",
+              "nextStep": "Retain the clip and mark the transcript as unclear."
+            }
+          ]
+        }
+      ],
+      "toolComparisons": [
+        {
+          "category": "Starter tools",
+          "recommendation": "Use tools you already have for the first sample. Include any usage charges in the price test.",
+          "options": [
+            {
+              "name": "Audacity",
+              "bestFor": "Editing audio locally"
+            },
+            {
+              "name": "A transcription tool approved by the speaker",
+              "bestFor": "Drafting timed text for review"
+            }
+          ]
+        }
+      ],
+      "launchReadinessChecklist": {
+        "toolsAndSubscriptions": [
+          {
+            "item": "A 45-second preview with matching transcript",
+            "why": "Record yourself describing a familiar place. Cut repeated setup, keep one memorable phrase and transcribe a minute."
+          },
+          {
+            "item": "Speaker-approved edit list",
+            "why": "Listen to the source and edit side by side. Ask the speaker to confirm names, dates and every substantive cut."
+          },
+          {
+            "item": "Buyer handoff",
+            "why": "Share a private preview. After approval, deliver an MP3 and transcript in the agreed format, test playback on the recipient’s phone and follow your deletion agreement."
+          }
+        ]
+      },
+      "productScaffold": {
+        "customer": "Families planning a milestone birthday or reunion",
+        "deliverable": "A three-to-five-minute audio chapter, checked transcript and one round of speaker corrections.",
+        "workedExample": "Chapter 1, The Blue Kitchen | 03:40 MP3 | reviewed transcript | private link for the birthday organizer.",
+        "acceptanceCheck": "Listen to the source and edit side by side. Ask the speaker to confirm names, dates and every substantive cut.",
+        "handoff": "Share a private preview. After approval, deliver an MP3 and transcript in the agreed format, test playback on the recipient’s phone and follow your deletion agreement."
+      },
+      "commonMistakes": [
+        {
+          "mistake": "Smoothing a recollection until it sounds like someone else.",
+          "why": "An automatic transcript can mishear family names or change the speaker’s meaning.",
+          "prevention": "Listen to the source and edit side by side. Ask the speaker to confirm names, dates and every substantive cut."
+        }
+      ],
+      "routine": [
+        {
+          "when": "Before each pilot",
+          "what": "Ask the storyteller which memory they want kept and who may hear it. Agree on transcription tools, storage and deletion before taking a recording."
+        },
+        {
+          "when": "At delivery",
+          "what": "Share a private preview. After approval, deliver an MP3 and transcript in the agreed format, test playback on the recipient’s phone and follow your deletion agreement."
+        },
+        {
+          "when": "After the buyer uses it",
+          "what": "Ask which moment they replayed. Log editing and review time before pricing another chapter."
+        }
+      ]
+    }
+  },
+  {
+    "id": "rainy-day-activity-packs",
+    "title": "Printable Rainy-Day Activity Packs",
+    "description": "Design and test a short, ink-light paper activity that a caregiver can set up with items already in the house.",
+    "difficulty": "beginner",
+    "startupCost": "$0-$25",
+    "timeCommitment": "2-5 hours/week",
+    "skills": [
+      "Teaching",
+      "Visual design",
+      "Writing"
+    ],
+    "tools": [
+      "Canva or a slide editor",
+      "An AI chat"
+    ],
+    "category": "Products & ecommerce",
+    "categoryId": "ecommerce",
+    "budgetMin": 0,
+    "budgetMax": 25,
+    "weeklyMin": 2,
+    "timeToStart": "2-7 days",
+    "personalityTags": [
+      "creative",
+      "independent"
+    ],
+    "steps": [
+      "One-page rainy-day hunt",
+      "Two print proofs and one observed trial",
+      "An original three-activity PDF in US Letter and A4, with a supply list, a sample page and clear setup instructions.",
+      "A second use or one paid pack"
+    ],
+    "audience": {
+      "role": "Parents, caregivers and community group leaders",
+      "painPoints": [
+        "A promised five-minute setup turns into a supply hunt.",
+        "A busy adult cannot decipher a page of tiny instructions."
+      ]
+    },
+    "customerPlan": {
+      "primaryChannels": [
+        "Parent groups that invite resource sharing",
+        "Library family-program leaders"
+      ],
+      "launchStrategy": "Choose one occasion, such as a rainy afternoon with early readers. Ask a caregiver what happened the last time plans changed.",
+      "firstCustomerTactics": [
+        "Watch an adult set up a paper activity from a single instruction card. Note the first supply or sentence that slows them down.",
+        "With group permission, invite three caregivers to try a one-page sample. Ask which of them would buy a pack at the stated price."
+      ],
+      "contentIdeas": [
+        "Rainy Window Hunt | 1 pencil | 3 drawing prompts | Letter and A4 PDFs | 1 caregiver instruction card."
+      ]
+    },
+    "offers": [
+      {
+        "name": "Home pack",
+        "price": "$6 trial price to test",
+        "features": [
+          "Three activities",
+          "Single-household print permission"
+        ]
+      },
+      {
+        "name": "Group pack",
+        "price": "$15 trial price to test",
+        "features": [
+          "Same pages plus facilitator notes",
+          "Permission for one agreed group session"
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "name": "Make a sample",
+        "duration": "One evening",
+        "description": "You need to watch someone use the printed page. Reading the layout on a screen misses the real setup work.",
+        "tasks": [
+          {
+            "title": "Create the smallest useful version",
+            "description": "Draw a room scavenger hunt with three prompts: find something round, something patterned and something smaller than your hand. Add boxes to draw the finds.",
+            "deliverable": "One-page rainy-day hunt",
+            "aiAssisted": true,
+            "tools": [
+              "Canva or a slide editor",
+              "An AI chat"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Run a manual check",
+            "description": "Print at actual size in grayscale on both paper sizes. Have a caregiver explain the prompts and time the setup. Track where help was needed.",
+            "deliverable": "Two print proofs and one observed trial",
+            "aiAssisted": false,
+            "tools": [
+              "Canva or a slide editor"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      },
+      {
+        "name": "Find a pilot buyer",
+        "duration": "Two short sessions",
+        "description": "Choose one occasion, such as a rainy afternoon with early readers. Ask a caregiver what happened the last time plans changed.",
+        "tasks": [
+          {
+            "title": "Observe the current task",
+            "description": "Watch an adult set up a paper activity from a single instruction card. Note the first supply or sentence that slows them down.",
+            "deliverable": "A promised five-minute setup turns into a supply hunt. — verified or crossed off after a conversation",
+            "aiAssisted": false,
+            "tools": [
+              "Canva or a slide editor"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Offer a bounded trial",
+            "description": "With group permission, invite three caregivers to try a one-page sample. Ask which of them would buy a pack at the stated price.",
+            "deliverable": "An original three-activity PDF in US Letter and A4, with a supply list, a sample page and clear setup instructions.",
+            "aiAssisted": false,
+            "tools": [
+              "Canva or a slide editor"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      },
+      {
+        "name": "Deliver and review",
+        "duration": "One pilot",
+        "description": "Use original artwork and confirm the use rights of every font or asset you include.",
+        "tasks": [
+          {
+            "title": "Prepare the buyer’s copy",
+            "description": "Deliver the two clearly named PDFs with the print setting and use terms. Test the download from another device and keep a version number in the footer.",
+            "deliverable": "Rainy Window Hunt | 1 pencil | 3 drawing prompts | Letter and A4 PDFs | 1 caregiver instruction card.",
+            "aiAssisted": true,
+            "tools": [
+              "Canva or a slide editor",
+              "An AI chat"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Decide whether to repeat",
+            "description": "Ask which page they used, how long setup took and what they skipped. Compare receipts with print-testing and support costs.",
+            "deliverable": "A second use or one paid pack",
+            "aiAssisted": false,
+            "tools": [
+              "Canva or a slide editor"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      }
+    ],
+    "resources": {
+      "whatItTakes": "You need to watch someone use the printed page. Reading the layout on a screen misses the real setup work.",
+      "whereTheyFail": "Adding pages before a caregiver can use the first one independently.",
+      "theDip": "If everyone downloads but nobody tries it, ask when they would actually need it. Test that occasion before expanding.",
+      "recommendedAiTeam": [
+        {
+          "personaId": "activity-planner",
+          "firstTask": "Draft three indoor drawing prompts for early readers using pencil and paper. For each, list the adult setup and the instruction a child sees. Flag any additional supply.",
+          "why": "The supply limit keeps the first pack achievable."
+        },
+        {
+          "personaId": "print-reviewer",
+          "firstTask": "Review this page text for ambiguous directions and promised materials missing from the supply list. Suggest one plain-language revision for each issue.",
+          "why": "A caregiver still gets the final say after a print trial."
+        }
+      ],
+      "aiPrompts": [
+        {
+          "task": "Activity planner",
+          "prompt": "Draft three indoor drawing prompts for early readers using pencil and paper. For each, list the adult setup and the instruction a child sees. Flag any additional supply."
+        },
+        {
+          "task": "Print reviewer",
+          "prompt": "Review this page text for ambiguous directions and promised materials missing from the supply list. Suggest one plain-language revision for each issue."
+        }
+      ],
+      "decisionTrees": [
+        {
+          "question": "Which version should you test first?",
+          "options": [
+            {
+              "choice": "Home",
+              "pickIf": "You know a caregiver willing to try it this week.",
+              "nextStep": "Give them one printable and observe setup."
+            },
+            {
+              "choice": "Group",
+              "pickIf": "A facilitator has a session scheduled.",
+              "nextStep": "Ask how many copies and helpers they will have. Test one activity during that session."
+            }
+          ]
+        }
+      ],
+      "toolComparisons": [
+        {
+          "category": "Starter tools",
+          "recommendation": "Use tools you already have for the first sample. Include any usage charges in the price test.",
+          "options": [
+            {
+              "name": "Canva or a slide editor",
+              "bestFor": "Laying out original printable pages"
+            },
+            {
+              "name": "An AI chat",
+              "bestFor": "Drafting and simplifying activity directions"
+            }
+          ]
+        }
+      ],
+      "launchReadinessChecklist": {
+        "toolsAndSubscriptions": [
+          {
+            "item": "One-page rainy-day hunt",
+            "why": "Draw a room scavenger hunt with three prompts: find something round, something patterned and something smaller than your hand. Add boxes to draw the finds."
+          },
+          {
+            "item": "Two print proofs and one observed trial",
+            "why": "Print at actual size in grayscale on both paper sizes. Have a caregiver explain the prompts and time the setup. Track where help was needed."
+          },
+          {
+            "item": "Buyer handoff",
+            "why": "Deliver the two clearly named PDFs with the print setting and use terms. Test the download from another device and keep a version number in the footer."
+          }
+        ]
+      },
+      "productScaffold": {
+        "customer": "Parents, caregivers and community group leaders",
+        "deliverable": "An original three-activity PDF in US Letter and A4, with a supply list, a sample page and clear setup instructions.",
+        "workedExample": "Rainy Window Hunt | 1 pencil | 3 drawing prompts | Letter and A4 PDFs | 1 caregiver instruction card.",
+        "acceptanceCheck": "Print at actual size in grayscale on both paper sizes. Have a caregiver explain the prompts and time the setup. Track where help was needed.",
+        "handoff": "Deliver the two clearly named PDFs with the print setting and use terms. Test the download from another device and keep a version number in the footer."
+      },
+      "commonMistakes": [
+        {
+          "mistake": "Adding pages before a caregiver can use the first one independently.",
+          "why": "A busy adult cannot decipher a page of tiny instructions.",
+          "prevention": "Print at actual size in grayscale on both paper sizes. Have a caregiver explain the prompts and time the setup. Track where help was needed."
+        }
+      ],
+      "routine": [
+        {
+          "when": "Before each pilot",
+          "what": "Watch an adult set up a paper activity from a single instruction card. Note the first supply or sentence that slows them down."
+        },
+        {
+          "when": "At delivery",
+          "what": "Deliver the two clearly named PDFs with the print setting and use terms. Test the download from another device and keep a version number in the footer."
+        },
+        {
+          "when": "After the buyer uses it",
+          "what": "Ask which page they used, how long setup took and what they skipped. Compare receipts with print-testing and support costs."
+        }
+      ]
+    }
+  },
+  {
+    "id": "shop-catalog-cleanup",
+    "title": "Shop Catalog Cleanup Service",
+    "description": "Turn an inconsistent product export into a reviewed correction sheet a small shop owner can approve before changing their store.",
+    "difficulty": "intermediate",
+    "startupCost": "$0-$25",
+    "timeCommitment": "3-6 hours/week",
+    "skills": [
+      "Spreadsheet editing",
+      "Retail operations",
+      "Data analysis"
+    ],
+    "tools": [
+      "A spreadsheet editor",
+      "An AI chat"
+    ],
+    "category": "Freelance services",
+    "categoryId": "services",
+    "budgetMin": 0,
+    "budgetMax": 25,
+    "weeklyMin": 3,
+    "timeToStart": "2-7 days",
+    "personalityTags": [
+      "analytical",
+      "independent"
+    ],
+    "steps": [
+      "Six-row before-and-after sample",
+      "Verified row count and unchanged SKU list",
+      "A correction sheet for one product collection, a short naming guide and an exception list for owner approval.",
+      "Approval rate and minutes per corrected row"
+    ],
+    "audience": {
+      "role": "Independent shop owners and ecommerce managers",
+      "painPoints": [
+        "Variant names for the same color differ across the catalog.",
+        "Merging similar-looking rows can erase distinct sizes or SKUs."
+      ]
+    },
+    "customerPlan": {
+      "primaryChannels": [
+        "Independent retailers",
+        "Ecommerce bookkeeper referrals"
+      ],
+      "launchStrategy": "Show a merchant a before-and-after sheet with six invented products. Pick one collection and one attribute to fix.",
+      "firstCustomerTactics": [
+        "Ask the owner to point out the last catalog error a customer noticed. Request a product-only sample export.",
+        "Time five rows and show the proposed changes. Quote a bounded batch with one approval round."
+      ],
+      "contentIdeas": [
+        "SKU 0018-S | source navy | proposed Navy | approved vocabulary match. SKU 0018-M stays a separate row."
+      ]
+    },
+    "offers": [
+      {
+        "name": "Sample batch",
+        "price": "$60 trial price to test",
+        "features": [
+          "Up to 25 rows and one attribute",
+          "Reviewed change log"
+        ]
+      },
+      {
+        "name": "Collection pass",
+        "price": "$140 trial price to test",
+        "features": [
+          "Up to 75 rows and two attributes",
+          "One owner review and revised export"
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "name": "Make a sample",
+        "duration": "One evening",
+        "description": "You need to preserve identifiers and recognize when two similar labels refer to different products.",
+        "tasks": [
+          {
+            "title": "Create the smallest useful version",
+            "description": "Create a tiny catalog with Navy and navy, two sizes with separate SKUs, and one blank color. Suggest normalized labels in a new column.",
+            "deliverable": "Six-row before-and-after sample",
+            "aiAssisted": true,
+            "tools": [
+              "A spreadsheet editor",
+              "An AI chat"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Run a manual check",
+            "description": "Compare row counts and identifiers exactly, including leading zeros. Spot-check every changed variant against the owner’s approved vocabulary.",
+            "deliverable": "Verified row count and unchanged SKU list",
+            "aiAssisted": false,
+            "tools": [
+              "A spreadsheet editor"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      },
+      {
+        "name": "Find a pilot buyer",
+        "duration": "Two short sessions",
+        "description": "Show a merchant a before-and-after sheet with six invented products. Pick one collection and one attribute to fix.",
+        "tasks": [
+          {
+            "title": "Observe the current task",
+            "description": "Ask the owner to point out the last catalog error a customer noticed. Request a product-only sample export.",
+            "deliverable": "Variant names for the same color differ across the catalog. — verified or crossed off after a conversation",
+            "aiAssisted": false,
+            "tools": [
+              "A spreadsheet editor"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Offer a bounded trial",
+            "description": "Time five rows and show the proposed changes. Quote a bounded batch with one approval round.",
+            "deliverable": "A correction sheet for one product collection, a short naming guide and an exception list for owner approval.",
+            "aiAssisted": false,
+            "tools": [
+              "A spreadsheet editor"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      },
+      {
+        "name": "Deliver and review",
+        "duration": "One pilot",
+        "description": "Use a copy of the product-only export. Agree on editable columns and the person who will approve changes.",
+        "tasks": [
+          {
+            "title": "Prepare the buyer’s copy",
+            "description": "Return the original, the proposed edit sheet and a change log. Flag blank values for the owner. The owner approves and applies the changes in their store.",
+            "deliverable": "SKU 0018-S | source navy | proposed Navy | approved vocabulary match. SKU 0018-M stays a separate row.",
+            "aiAssisted": true,
+            "tools": [
+              "A spreadsheet editor",
+              "An AI chat"
+            ],
+            "estimatedHours": 1
+          },
+          {
+            "title": "Decide whether to repeat",
+            "description": "Ask which suggestions the owner accepted. Time the review, note the disputed labels and agree on the next collection only if the work is repeatable.",
+            "deliverable": "Approval rate and minutes per corrected row",
+            "aiAssisted": false,
+            "tools": [
+              "A spreadsheet editor"
+            ],
+            "estimatedHours": 0.5
+          }
+        ]
+      }
+    ],
+    "resources": {
+      "whatItTakes": "You need to preserve identifiers and recognize when two similar labels refer to different products.",
+      "whereTheyFail": "Letting a spreadsheet convert a text SKU into a number.",
+      "theDip": "If exceptions take longer than standard rows, price a smaller batch and ask for a vocabulary before quoting the rest.",
+      "recommendedAiTeam": [
+        {
+          "personaId": "catalog-editor",
+          "firstTask": "Using only this approved vocabulary and product-only export, suggest cleaned values in a new column. Preserve the row order and SKU exactly. Mark uncertain matches for review.",
+          "why": "The shop can inspect every proposed change."
+        },
+        {
+          "personaId": "variant-reviewer",
+          "firstTask": "Compare source and proposed rows. Report changed identifiers, lost leading zeros, missing rows, blank values and possible collisions. Include row numbers.",
+          "why": "A second pass can reveal a destructive merge before any import."
+        }
+      ],
+      "aiPrompts": [
+        {
+          "task": "Catalog editor",
+          "prompt": "Using only this approved vocabulary and product-only export, suggest cleaned values in a new column. Preserve the row order and SKU exactly. Mark uncertain matches for review."
+        },
+        {
+          "task": "Variant reviewer",
+          "prompt": "Compare source and proposed rows. Report changed identifiers, lost leading zeros, missing rows, blank values and possible collisions. Include row numbers."
+        }
+      ],
+      "decisionTrees": [
+        {
+          "question": "What should happen to two similar labels?",
+          "options": [
+            {
+              "choice": "Normalize",
+              "pickIf": "The owner confirms they mean the same thing.",
+              "nextStep": "Map both to the approved label and record the rule."
+            },
+            {
+              "choice": "Escalate",
+              "pickIf": "The labels might be different finishes.",
+              "nextStep": "Retain both values and add them to the decision list."
+            }
+          ]
+        }
+      ],
+      "toolComparisons": [
+        {
+          "category": "Starter tools",
+          "recommendation": "Use tools you already have for the first sample. Include any usage charges in the price test.",
+          "options": [
+            {
+              "name": "A spreadsheet editor",
+              "bestFor": "Keeping source and proposed values side by side"
+            },
+            {
+              "name": "An AI chat",
+              "bestFor": "Suggesting labels from an approved vocabulary"
+            }
+          ]
+        }
+      ],
+      "launchReadinessChecklist": {
+        "toolsAndSubscriptions": [
+          {
+            "item": "Six-row before-and-after sample",
+            "why": "Create a tiny catalog with Navy and navy, two sizes with separate SKUs, and one blank color. Suggest normalized labels in a new column."
+          },
+          {
+            "item": "Verified row count and unchanged SKU list",
+            "why": "Compare row counts and identifiers exactly, including leading zeros. Spot-check every changed variant against the owner’s approved vocabulary."
+          },
+          {
+            "item": "Buyer handoff",
+            "why": "Return the original, the proposed edit sheet and a change log. Flag blank values for the owner. The owner approves and applies the changes in their store."
+          }
+        ]
+      },
+      "productScaffold": {
+        "customer": "Independent shop owners and ecommerce managers",
+        "deliverable": "A correction sheet for one product collection, a short naming guide and an exception list for owner approval.",
+        "workedExample": "SKU 0018-S | source navy | proposed Navy | approved vocabulary match. SKU 0018-M stays a separate row.",
+        "acceptanceCheck": "Compare row counts and identifiers exactly, including leading zeros. Spot-check every changed variant against the owner’s approved vocabulary.",
+        "handoff": "Return the original, the proposed edit sheet and a change log. Flag blank values for the owner. The owner approves and applies the changes in their store."
+      },
+      "commonMistakes": [
+        {
+          "mistake": "Letting a spreadsheet convert a text SKU into a number.",
+          "why": "Merging similar-looking rows can erase distinct sizes or SKUs.",
+          "prevention": "Compare row counts and identifiers exactly, including leading zeros. Spot-check every changed variant against the owner’s approved vocabulary."
+        }
+      ],
+      "routine": [
+        {
+          "when": "Before each pilot",
+          "what": "Ask the owner to point out the last catalog error a customer noticed. Request a product-only sample export."
+        },
+        {
+          "when": "At delivery",
+          "what": "Return the original, the proposed edit sheet and a change log. Flag blank values for the owner. The owner approves and applies the changes in their store."
+        },
+        {
+          "when": "After the buyer uses it",
+          "what": "Ask which suggestions the owner accepted. Time the review, note the disputed labels and agree on the next collection only if the work is repeatable."
+        }
+      ]
+    }
+  }
+]
