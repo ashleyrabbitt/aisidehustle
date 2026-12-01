@@ -27,3 +27,32 @@ test('fit reasons exclude filler words and shortest paths do not imply verified 
   assert.match(decisionPage('/shortlist',new URLSearchParams('startingSkill=design&customerAccess=creators')),/Your shortlist/);
   assert.match(decisionPage('/tools/first-offer',new URLSearchParams('hustle=indie-game-dev')),/id="offer-hustle"/);
 });
+
+test('launch resources cover their source playbooks and link to real templates', async () => {
+  const { priceModels } = await import('./decision/price-models.mjs');
+  const { buyerTests } = await import('./decision/buyer-tests.mjs');
+  const { relatedTemplates } = await import('./decision/cameron.mjs');
+  const ids = new Set(playbooks.map(b => b.id));
+  let examples = 0;
+  for (const book of playbooks) {
+    const page = decisionPage('/side-hustles/'+book.id, new URLSearchParams());
+    const plan = decisionPage('/start/'+book.id, new URLSearchParams());
+    assert.ok(ids.has(relatedTemplates[book.id] || book.id));
+    assert.ok(plan.includes('action="https://go.waymaker.cx/side-hustle-import"'));
+    assert.ok(plan.includes('id="cameron-form"'));
+    assert.equal(page.includes('id="price-test"'), Boolean(priceModels[book.id]));
+    assert.equal(page.includes('id="buyer-test"'), Boolean(buyerTests[book.id]));
+    if (page.includes('id="founder-example"')) {
+      examples++;
+      assert.match(page, /href="https:\/\/[^"]+">Read the source/);
+    }
+  }
+  assert.equal(Object.keys(priceModels).length,35);
+  assert.equal(Object.keys(buyerTests).length,22);
+  assert.equal(examples,51);
+  assert.deepEqual(priceModels['automation-consultant'].calculate([1,150,3,1,2,15]),[150,15,6]);
+  assert.deepEqual(priceModels['etsy-digital-downloads'].calculate([5,12,1,10,0.25,5,4]),[60,13.25,4]);
+  for (const model of Object.values(priceModels)) {
+    assert.deepEqual(model.calculate(model.fields.map(()=>0)),[0,0,0]);
+  }
+});
