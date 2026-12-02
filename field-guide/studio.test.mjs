@@ -18,7 +18,9 @@ test('the guide and every local download work with only Node installed', async t
     assert.equal(response.status,200,path);
     const html=await response.text();
     assert.match(html,new RegExp('href="https://aisidehustle.cc'+path+'"'));
-    assert.doesNotMatch(html,/go\.waymaker\.cx|api\.waymaker\.cx|<div id="root"/);
+    assert.doesNotMatch(html,/api\.waymaker\.cx|<div id="root"/);
+    // Existing Waymaker tools may be linked; the independent page must not load or submit to them.
+    assert.doesNotMatch(html,/(?:src|action|formaction)="https?:\/\/go\.waymaker\.cx/);
     assert.equal((html.match(/<h1>/g)||[]).length,1);
     for(const [,url] of html.matchAll(/(?:src|href)="(\/studio-assets\/[^"]+)"/g))assets.add(url);
   }
@@ -40,3 +42,4 @@ test('the guide and every local download work with only Node installed', async t
   assert.equal((await fetch(origin+'/a-missing-path')).status,404);
   assert.equal((await fetch(origin+'/api/private')).status,404);
 });
+
