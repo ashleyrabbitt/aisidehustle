@@ -1,8 +1,9 @@
+import { quoteDeskMeta } from './quote-desk.mjs';
 import { articles, reviews } from './stories.mjs';
 import { directoryMeta } from './opportunities.mjs';
 import { startMeta, storiesMeta } from './first-week.mjs';
 export const magazineMeta = [
-  startMeta, storiesMeta,
+  startMeta, storiesMeta, quoteDeskMeta,
   ...directoryMeta,
   ['/field-guide/pocket-product-workshop','Build a pocket product from one repeated task','Try a bakery preorder calculator and download a working product and offline worksheet.'],
   ['/guides','Side hustle guides','Practical guides to earning with AI.'],
