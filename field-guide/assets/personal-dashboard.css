@@ -13,6 +13,7 @@
 .personal-form textarea{resize:vertical}.personal-fields .personal-full{grid-column:1/-1}
 .personal-actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.personal-actions .ed-button{margin:0}
 .personal-storage{font-size:13px;color:var(--muted);max-width:80ch}.personal-status{min-height:1.5em;margin:18px 0 0;font-weight:650;color:var(--pine)}
+.personal-annual{margin:0 0 24px;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}.personal-annual>summary{cursor:pointer;font-weight:750;font-size:18px}.personal-annual>p{font-size:14px;color:var(--muted);margin:14px 0 18px}.personal-annual .personal-fields{margin-top:18px}
 .personal-result{border-top:1px solid var(--line);margin-top:24px;padding-top:24px}.personal-result[hidden]{display:none}.personal-result label{margin-top:16px}
 .personal-result textarea{font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:200px}.personal-result details{margin-top:20px}.personal-result summary{cursor:pointer;font-weight:700}
 .personal-build{border:1px solid var(--line);border-radius:8px;padding:20px}.personal-build>summary{font-weight:750;font-size:20px;cursor:pointer}.personal-build>div{padding-top:20px}.personal-build h3{margin-top:24px}.personal-build li{margin:8px 0}.personal-build blockquote{margin:16px 0;padding:16px;border-left:3px solid var(--money);background:var(--panel)}
