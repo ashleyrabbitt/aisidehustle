@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  FIELD_NAMES, DIP_CHOICES, validatePlan, validDate, planSummary,
+  FIELD_NAMES, ANNUAL_FIELDS, DIP_CHOICES, validatePlan, validDate, planSummary,
   formatPlan, formatBuildPrompt, readCheckpoint, mountPersonalDashboard, STORAGE_KEY,
 } from './assets/personal-dashboard.js';
 
@@ -66,7 +66,7 @@ test('a valid calendar date is required and leap-day checks work', () => {
 test('corrupt, oversized, unsupported and untrusted checkpoints are rejected', () => {
   assert.throws(() => readCheckpoint('{oops'));
   assert.throws(() => readCheckpoint(' '.repeat(32001)));
-  assert.throws(() => readCheckpoint(JSON.stringify({version: 2, plan: example()})));
+  assert.throws(() => readCheckpoint(JSON.stringify({version: 3, plan: example()})));
   assert.throws(() => readCheckpoint(JSON.stringify({version: 1, plan: {}})));
   assert.throws(() => validatePlan({...example(), workStyle: '__proto__'}));
   assert.throws(() => validatePlan({...example(), dipChoice: 'diagnose'}));
@@ -93,6 +93,65 @@ test('the build prompt preserves explicit preferences and requests existing Waym
   assert.match(prompt, /"workStyle": "visual"/);
   assert.match(prompt, /I need to see a first draft/);
   assert.match(formatPlan(p), /Sketch one screen or sample/);
+});
+
+test('annual revenue and profit goals are optional, with blank distinct from zero and loss', () => {
+  assert.doesNotMatch(formatPlan(example()), /OPTIONAL ANNUAL DIRECTION/);
+  const draft = {...example(), annualOffer: 'A reusable tutor update toolkit'};
+  assert.match(formatPlan(draft), /Annual revenue\/sales goal \(USD, before expenses\): Not set/);
+  assert.match(formatPlan(draft), /Annual profit goal \(USD, after business expenses, before personal taxes\): Not set/);
+  const zero = formatPlan({...draft, annualRevenueGoal: '0', annualProfitGoal: '-0'});
+  assert.equal((zero.match(/\$0\.00/g) || []).length, 2);
+  assert.doesNotMatch(zero, /-\$0/);
+  const targets = formatPlan({...draft, annualRevenueGoal: '1200.25', annualProfitGoal: '-150.50'});
+  assert.match(targets, /\$1,200\.25/);
+  assert.match(targets, /-\$150\.50/);
+  assert.match(targets, /self-chosen targets, not forecasts/);
+});
+
+test('annual goals reject nonfinite, exponential, excessive and overprecise amounts', () => {
+  for (const annualRevenueGoal of ['-1', 'Infinity', 'NaN', '1e5', '1000000001', '12.345', '0x10']) {
+    assert.throws(() => validatePlan({...example(), annualRevenueGoal}));
+  }
+  for (const annualProfitGoal of ['-1000000001', 'Infinity', '-1e2', '3.14159']) {
+    assert.throws(() => validatePlan({...example(), annualProfitGoal}));
+  }
+  assert.equal(validatePlan({...example(), annualRevenueGoal: '1000000000'}).annualRevenueGoal, '1000000000');
+});
+
+test('the experiment and 90-day review dates remain independent in export and recovery', () => {
+  const p = {...example(), ninetyDayReviewDate: '2027-03-02', dipChoice: 'pause'};
+  const text = formatPlan(p);
+  assert.match(text, /Experiment review date: 2026-12-09/);
+  assert.match(text, /90-day review date: 2027-03-02/);
+  assert.match(planSummary(p).nextMove, /Paused until the 2026-12-09 review/);
+  assert.throws(() => validatePlan({...p, ninetyDayReviewDate: '2027-02-29'}));
+  assert.doesNotThrow(() => validatePlan({...p, ninetyDayReviewDate: '2028-02-29'}));
+  assert.throws(() => validatePlan({...p, reviewDate: ''}, true), /Choose when/);
+});
+
+test('version 1 checkpoints gain blank annual fields and version 2 preserves them', () => {
+  const legacy = {...example(), observed: '0'};
+  for (const key of ANNUAL_FIELDS) delete legacy[key];
+  const restored = readCheckpoint(JSON.stringify({version: 1, plan: legacy}));
+  assert.equal(restored.observed, '0');
+  for (const key of ANNUAL_FIELDS) assert.equal(restored[key], '');
+  const updated = {...restored, annualRevenueGoal: '0', annualProfitGoal: '0', annualOffer: 'Tutor toolkit', marketingChannel: 'Referrals', marketingPlan: 'Show one sample and review buyer decisions', ninetyDayReviewDate: '2027-03-02'};
+  assert.deepEqual(readCheckpoint(JSON.stringify({version: 2, plan: updated})), updated);
+  const missingCore = {...legacy}; delete missingCore.idea;
+  assert.throws(() => readCheckpoint(JSON.stringify({version: 1, plan: missingCore})));
+});
+
+test('the expanded build prompt teaches re-scoring, chosen health milestones and an illustrative asset scenario', () => {
+  const prompt = formatBuildPrompt({...example(), annualOffer: 'Tutor toolkit', marketingChannel: 'Referrals'});
+  assert.match(prompt, /current and desired ratings/);
+  assert.match(prompt, /explicitly ask the user to re-score all six areas/);
+  assert.match(prompt, /choose their own annual health milestones/);
+  assert.match(prompt, /annual spending \/ \(user-entered annual withdrawal rate percent \/ 100\)/);
+  assert.match(prompt, /Do not supply or recommend a rate/);
+  assert.match(prompt, /does not guarantee lifetime income/);
+  assert.match(prompt, /public experiment worksheet must not collect health records or account numbers/);
+  assert.match(prompt, /"marketingChannel": "Referrals"/);
 });
 
 function deviceHarness() {
@@ -178,4 +237,27 @@ test('download uses current answers and a blocked clipboard gives a selectable t
   assert.match(await h.downloads[0].text(), /A revised next move/);
   assert.match(await h.downloads[0].text(), /Observed so far: 0/);
   assert.equal(h.values.size, 0);
+});
+
+test('annual choices survive a device checkpoint and export without changing the weekly review', async () => {
+  const h = deviceHarness();
+  h.fill({...example(), annualRevenueGoal: '0', annualProfitGoal: '0', annualOffer: 'Tutor toolkit', marketingChannel: 'Referrals', marketingPlan: 'Invite two tutors to a sample test', ninetyDayReviewDate: '2027-03-02'});
+  await h.click('checkpoint');
+  assert.equal(JSON.parse(h.values.get(STORAGE_KEY)).version, 2);
+  h.fill({annualRevenueGoal: '200', ninetyDayReviewDate: '2027-04-01'});
+  await h.click('restore');
+  assert.equal(h.fields.annualRevenueGoal.value, '0');
+  assert.equal(h.fields.ninetyDayReviewDate.value, '2027-03-02');
+  assert.equal(h.fields.reviewDate.value, '2026-12-09');
+  await h.click('download');
+  const text = await h.downloads[0].text();
+  assert.match(text, /Annual revenue\/sales goal \(USD, before expenses\): \$0\.00/);
+  assert.match(text, /Chosen marketing channel: Referrals/);
+  assert.match(text, /Marketing plan: Invite two tutors to a sample test/);
+  assert.match(text, /90-day review date: 2027-03-02/);
+  assert.match(text, /Experiment review date: 2026-12-09/);
+});
+
+test('the public worksheet has no fields for health records or an actual investment account', () => {
+  assert.equal(FIELD_NAMES.some(key => /health|sleep|marker|account|withdrawal|spending|holding/i.test(key)), false);
 });

@@ -29,10 +29,12 @@ export const METRICS = {
 };
 
 export const STORAGE_KEY = 'aisidehustle.personal-dashboard-plan.v1';
-const TEXT_LIMITS = { direction: 300, idea: 200, buyer: 160, dnaNote: 300, cue: 200, nextMove: 300, evidence: 1500, recoveryMove: 300 };
+export const ANNUAL_FIELDS = ['annualRevenueGoal', 'annualProfitGoal', 'annualOffer', 'marketingChannel', 'marketingPlan', 'ninetyDayReviewDate'];
+const TEXT_LIMITS = { direction: 300, idea: 200, buyer: 160, dnaNote: 300, cue: 200, nextMove: 300, evidence: 1500, recoveryMove: 300, annualOffer: 300, marketingChannel: 160, marketingPlan: 800 };
 const ENUMS = { workStyle: WORK_STYLES, dipSignal: DIP_SIGNALS, dipChoice: DIP_CHOICES, metric: METRICS };
 const NUMBERS = { minutes: [5, 120], sessions: [1, 7], target: [1, 100], observed: [0, 100] };
-export const FIELD_NAMES = [...Object.keys(TEXT_LIMITS), ...Object.keys(ENUMS), ...Object.keys(NUMBERS), 'reviewDate'];
+const MONEY_GOALS = { annualRevenueGoal: [0, 1000000000], annualProfitGoal: [-1000000000, 1000000000] };
+export const FIELD_NAMES = [...Object.keys(TEXT_LIMITS), ...Object.keys(ENUMS), ...Object.keys(NUMBERS), ...Object.keys(MONEY_GOALS), 'reviewDate', 'ninetyDayReviewDate'];
 
 export function validDate(value) {
   if (!/^20\d{2}-\d{2}-\d{2}$/.test(value)) return false;
@@ -45,15 +47,21 @@ export function validatePlan(input, complete = false) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('This checkpoint is not a plan.');
   const plan = {};
   for (const key of FIELD_NAMES) {
-    if (typeof input[key] !== 'string') throw new Error('This checkpoint is incomplete or uses a different format.');
-    const value = input[key].trim();
+    // Version 1 checkpoints did not contain annual fields. Missing optional fields stay unanswered.
+    const raw = input[key] === undefined && ANNUAL_FIELDS.includes(key) ? '' : input[key];
+    if (typeof raw !== 'string') throw new Error('This checkpoint is incomplete or uses a different format.');
+    const value = raw.trim();
     if (key in TEXT_LIMITS && value.length > TEXT_LIMITS[key]) throw new Error('One answer is too long. Shorten it before continuing.');
     if (key in ENUMS && value !== '' && !Object.hasOwn(ENUMS[key], value)) throw new Error('Choose one of the available options.');
     if (key in NUMBERS && value !== '') {
       const [min, max] = NUMBERS[key];
       if (!/^\d{1,3}$/.test(value) || Number(value) < min || Number(value) > max) throw new Error('Use whole numbers within the field limits.');
     }
-    if (key === 'reviewDate' && value !== '' && !validDate(value)) throw new Error('Choose a real review date between 2000 and 2099.');
+    if (key in MONEY_GOALS && value !== '') {
+      const [min, max] = MONEY_GOALS[key];
+      if (!/^-?\d{1,10}(?:\.\d{1,2})?$/.test(value) || Number(value) < min || Number(value) > max) throw new Error('Use a USD goal within the field limits, with at most two decimal places.');
+    }
+    if (['reviewDate', 'ninetyDayReviewDate'].includes(key) && value !== '' && !validDate(value)) throw new Error('Choose a real review date between 2000 and 2099.');
     plan[key] = value;
   }
   if (complete) {
@@ -80,6 +88,18 @@ export function formatPlan(input) {
   const p = validatePlan(input, true);
   const s = planSummary(p);
   const answer = value => value || 'Not set';
+  const moneyGoal = value => value === '' ? 'Not set' : (Number(value) || 0).toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+  const annual = ANNUAL_FIELDS.some(key => p[key] !== '') ? [
+    'OPTIONAL ANNUAL DIRECTION',
+    'Annual revenue/sales goal (USD, before expenses): ' + moneyGoal(p.annualRevenueGoal),
+    'Annual profit goal (USD, after business expenses, before personal taxes): ' + moneyGoal(p.annualProfitGoal),
+    'Annual offer direction: ' + answer(p.annualOffer),
+    'Chosen marketing channel: ' + answer(p.marketingChannel),
+    'Marketing plan: ' + answer(p.marketingPlan),
+    '90-day review date: ' + answer(p.ninetyDayReviewDate),
+    'At the 90-day review: re-score the six areas, compare actual buyer evidence with your goals, and choose what to keep, change or stop.',
+    'Revenue and profit goals are self-chosen targets, not forecasts or evidence of demand. Revenue is not the same as profit or wealth.',
+  ] : [];
   return [
     'MY AI SIDE HUSTLE EXPERIMENT',
     'Direction: ' + answer(p.direction),
@@ -97,7 +117,7 @@ export function formatPlan(input) {
     'Target: ' + p.target,
     'Observed so far: ' + (p.observed === '' ? 'Not measured' : p.observed),
     'Evidence: ' + (p.evidence || 'No evidence recorded yet'),
-    'Review date: ' + p.reviewDate,
+    'Experiment review date: ' + p.reviewDate,
     'WHEN MOMENTUM DIPS',
     'What I noticed: ' + (p.dipSignal ? DIP_SIGNALS[p.dipSignal] : 'No obstacle recorded'),
     'My response: ' + (p.dipChoice ? DIP_CHOICES[p.dipChoice][0] : 'Not selected'),
@@ -105,6 +125,7 @@ export function formatPlan(input) {
     'My chosen recovery move: ' + answer(p.recoveryMove),
     'Current next move: ' + s.nextMove,
     'At review: what happened, what did the buyer do, and what will I keep, change or stop?',
+    ...annual,
     'These are my own observations and choices. A missed session is not a diagnosis. This file does not sync with Waymaker.',
   ].join('\n\n') + '\n';
 }
@@ -118,8 +139,12 @@ export function formatBuildPrompt(input) {
     'Reuse existing routine, goal and dip records if implementing inside an established app. Show the source and require the person to review any proposed change before writing it.',
     'Support these recovery choices: make it smaller, learn the missing piece, ask for help, rest and return, reassess the plan. A pause must not generate work or guilt prompts.',
     'Show unanswered counts as not measured, preserve a real zero, and calculate capacity only when session count and minutes are both provided. Display the observation, never an inferred cause or diagnosis.',
+    'Keep the weekly buyer experiment primary. Optional annual planning should distinguish a revenue/sales goal before expenses from a profit goal after business expenses and before personal taxes. Include an annual offer direction, a user-chosen marketing channel and plan, and a separate 90-day review date. These are user-set goals, not earnings forecasts.',
+    'For an optional extended dashboard, collect current and desired ratings from 1 to 5 for purpose, money, wellbeing, work, support and time. Leave unanswered ratings null. At the chosen 90-day review, explicitly ask the user to re-score all six areas, keep the original baseline and desired scores, and compare dated observations without claiming causation.',
+    'In a private extended dashboard, let users choose their own annual health milestones, units and target dates. Do not prescribe health targets or infer diagnoses. This public experiment worksheet must not collect health records or account numbers; use fictional examples when teaching those features.',
+    'An optional invested-assets scenario uses annual spending / (user-entered annual withdrawal rate percent / 100), with spending and assets in one chosen currency. Do not supply or recommend a rate. Require complete finite inputs, nonnegative spending, a rate greater than 0 and at most 100, and a finite result. Blank inputs mean unknown; zero spending is a valid zero. Label it an illustrative scenario: it does not model taxes, inflation, returns or longevity and does not guarantee lifetime income. Keep personal net worth and business revenue/profit separate.',
     'Provide explicit draft checkpoints, validated restore, a text download and a clear control. Explain where data is stored. Never automatically send a message, create a task or connect a financial/health account.',
-    'Test blank inputs, zero observations, oversized/corrupted backups, an impossible date, keyboard navigation, a narrow screen and each recovery choice. Use fictional data in demos.',
+    'Test blank inputs versus explicit zeros, monetary precision, zero/invalid withdrawal rates, oversized/corrupted backups, older checkpoints without annual fields, both review dates, re-scoring history, keyboard navigation, a narrow screen and each recovery choice. Use fictional data in demos.',
     'Reference answers (JSON):\n' + JSON.stringify(p, null, 2),
   ].join('\n\n') + '\n';
 }
@@ -128,7 +153,7 @@ export function readCheckpoint(text) {
   if (typeof text !== 'string' || text.length > 32000) throw new Error('This device checkpoint is too large.');
   let value;
   try { value = JSON.parse(text); } catch { throw new Error('The device checkpoint could not be read. Your current answers are unchanged.'); }
-  if (!value || value.version !== 1) throw new Error('This checkpoint uses an unsupported version.');
+  if (!value || ![1, 2].includes(value.version)) throw new Error('This checkpoint uses an unsupported version.');
   return validatePlan(value.plan);
 }
 
@@ -163,7 +188,7 @@ export function mountPersonalDashboard(doc = document, browser = window) {
     if (!action) return;
     try {
       if (action === 'checkpoint') {
-        browser.localStorage.setItem(STORAGE_KEY, JSON.stringify({version: 1, plan: validatePlan(current())}));
+        browser.localStorage.setItem(STORAGE_KEY, JSON.stringify({version: 2, plan: validatePlan(current())}));
         report('Checkpoint saved on this device. It is readable by anyone using this browser and is not synced to Waymaker.');
       } else if (action === 'restore') {
         const saved = browser.localStorage.getItem(STORAGE_KEY);
