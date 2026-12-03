@@ -43,7 +43,7 @@ const steps = [
     alt: 'Draft the story, add permitted samples and captions, then review the preview before choosing to publish.',
     caption: 'Illustrative publishing workflow; these diagrams are not product screenshots.',
     paragraphs: [
-      'Waymaker’s Portfolio Builder sits in the signed-in Profile Studio. Start with the interview, then use “Edit & review story” to select and check the suggestions. Add your permitted samples and captions in “Images, video & details.” In “Preview & publish,” inspect the text a reader will see. Private drafts let you return to the work before publishing.',
+      'Waymaker’s Portfolio Builder sits in the signed-in Profile Studio. Start with the interview and select the suggestions you want in “Review proposed changes.” Then use “Edit & review story” to check and refine the draft. Add your permitted samples and captions in “Images, video & details.” In “Preview & publish,” inspect the text a reader will see. Private drafts let you return to the work before publishing.',
       'Publish deliberately. The story flow asks you to confirm: “I reviewed this public text, have permission to share the material and checked any claims about results.” A suggested story is still a draft that needs your judgment. Put the concept-work label near the opening and explain the source of each result you include.',
       'Give the reader a compact route through the story: the buyer’s task, the initial constraint, your decision, the finished sample, the current evidence and one next step. A caption should explain what changed or what to inspect. You can explore ashleykays’ public portfolio for storytelling ideas; it is a separate showcase, not a guarantee that your first page will have the same scope.',
     ],
