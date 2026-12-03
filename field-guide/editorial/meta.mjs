@@ -1,8 +1,10 @@
+import { portfolioMeta } from './portfolio-proof.mjs';
 import { quoteDeskMeta } from './quote-desk.mjs';
 import { articles, reviews } from './stories.mjs';
 import { directoryMeta } from './opportunities.mjs';
 import { startMeta, storiesMeta } from './first-week.mjs';
 export const magazineMeta = [
+  portfolioMeta,
   startMeta, storiesMeta, quoteDeskMeta,
   ...directoryMeta,
   ['/field-guide/pocket-product-workshop','Build a pocket product from one repeated task','Try a bakery preorder calculator and download a working product and offline worksheet.'],
