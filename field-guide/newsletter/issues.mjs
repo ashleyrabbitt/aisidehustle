@@ -1,0 +1,140 @@
+// Keep issue dates and copy aligned with the finalized newsletter. Newest issue first.
+export const issues = [
+  {
+    "issueDate": "2026-12-07",
+    "title": "Make one useful thing before January.",
+    "introduction": "Hi there, December can get busy, so I want to keep this week's experiment small. You do not need to build an entire business before the new year. Make one thing a real person can judge, ask a good question, and use the answer to decide what to do next.",
+    "items": [
+      {
+        "number": 1,
+        "label": "THIS WEEK'S EXPERIMENT",
+        "title": "Three hours, one buyer problem",
+        "body": "Pick a task you already understand. Spend 30 minutes finding evidence of a real problem, 45 making a fictional sample, 45 starting three relevant conversations, 30 following up and 30 reviewing what you learned. Keep replies, requests and purchases separate. Your goal is one useful signal, not a guaranteed sale.",
+        "link": {
+          "text": "Plan your three-hour test",
+          "url": "https://aisidehustle.cc/blog/three-hour-weekly-side-hustle-system"
+        },
+        "image": "market"
+      },
+      {
+        "number": 2,
+        "label": "AI WORKFLOW",
+        "title": "Make a florist's quote brief",
+        "body": "Try a demonstration with fictional inquiry notes: one customer knows the date but not the venue; another has a venue but no budget. Ask AI to list missing details with their source, then draft a one-page intake brief. Check that unknowns stay blank. Ask a florist which question would save a follow-up.",
+        "link": {
+          "text": "Play the four-role workflow",
+          "url": "https://aisidehustle.cc/field-guide/agent-workflows"
+        },
+        "image": "florist"
+      },
+      {
+        "number": 3,
+        "label": "OFFER DESIGN",
+        "title": "Sell a result, not an AI tool",
+        "body": "For a workshop host, propose one editable participant workbook from an approved outline, with one agreed revision. Specify the required inputs, delivery date and review criteria before quoting. Make a small labeled sample first; do not claim it is client work.",
+        "link": {
+          "text": "Scope a first service pilot",
+          "url": "https://aisidehustle.cc/blog/ai-service-pilot-first-customer"
+        },
+        "image": "studio"
+      },
+      {
+        "number": 4,
+        "label": "FIND YOUR FIRST BUYERS",
+        "title": "Ask for feedback before a pitch",
+        "body": "Choose one former colleague or business owner who actually faces the problem. Try: 'I'm testing a simple way to make this task easier. Could I show you a sample and ask what you would change?' Record their actual words and respect a decline. A compliment is not a purchase.",
+        "link": {
+          "text": "Read the first-client guide",
+          "url": "https://aisidehustle.cc/blog/finding-your-first-three-clients"
+        },
+        "image": "testing"
+      },
+      {
+        "number": 5,
+        "label": "JAN 04 + 11 · FREE WORKSHOP",
+        "title": "Build with me in January",
+        "body": "Two Mondays to a Side Hustle meets January 4 and 11, 2027, 7–9 p.m. Eastern, on Zoom or in West Palm Beach. Both sessions are free; software or hosting costs are separate. Request a place; I confirm availability by email. Bring a skill, a rough idea or an existing draft.",
+        "link": {
+          "text": "Request a free place",
+          "url": "https://wealthexperiment.live/two-mondays/"
+        },
+        "image": "hero"
+      }
+    ],
+    "closing": "What task would you love to make easier for someone? Reply with the task and who it helps. I'd love to hear what you are trying.",
+    "author": "Ashley Kays Rabbitt",
+    "description": "A three-hour buyer experiment, a florist quote brief, a first service pilot, and the free January workshop.",
+    "publishedDate": "2026-12-07"
+  },
+  {
+    "issueDate": "2026-11-30",
+    "title": "One clear offer to test this week",
+    "introduction": "This week, let’s turn one familiar task into something another person can try. Choose a buyer you can reach, make a small sample with fictional details, and learn where they need help before expanding it.",
+    "items": [
+      {
+        "number": 1,
+        "label": "THIS WEEK’S EXPERIMENT",
+        "title": "Make one handoff easier",
+        "body": "Ask someone in a field you know to describe a task they repeat. Build one useful page for that moment: a pickup planner, a preparation checklist, or a progress update. Ask them to try it without coaching. Write down the first confusing step and fix that before adding more.",
+        "link": {
+          "text": "Try the pocket-product workshop",
+          "url": "https://aisidehustle.cc/field-guide/pocket-product-workshop"
+        },
+        "image": "bakery-preorders"
+      },
+      {
+        "number": 2,
+        "label": "BEFORE YOU QUOTE",
+        "title": "Put the promise on one page",
+        "body": "Name the file your client receives, what they must provide, when work starts, and how revisions work. The skill library includes a scope exercise and a sample-building guide. Run a fictional brief through one, then check that every commitment came from the brief.",
+        "link": {
+          "text": "Use the client-project skills",
+          "url": "https://aisidehustle.cc/workflow-library"
+        },
+        "image": "florist"
+      },
+      {
+        "number": 3,
+        "label": "CHECK YOUR NUMBERS",
+        "title": "Count the checking time, too",
+        "body": "Time one ordinary job from the first request to final approval. Include revisions, fact-checking, and tool costs when comparing an AI-assisted version. Use the calculator with your own figures; a faster first draft only helps if the finished work still meets the same standard.",
+        "link": {
+          "text": "Compare your hourly earnings",
+          "url": "https://aisidehustle.cc/guides/measure-ai-time-savings"
+        },
+        "image": "market"
+      },
+      {
+        "number": 4,
+        "label": "BUILDING PRACTICE",
+        "title": "Give a repeat question a useful home",
+        "body": "The Lovable tutorial walks through a small public resource library with fictional client material. Start with the planning brief, check each destination, and watch someone find the resource they need. Review your account’s current usage costs before building; keep the first test small.",
+        "link": {
+          "text": "Open the resource-library tutorial",
+          "url": "https://aisidehustle.cc/guides/lovable-pocket-products"
+        },
+        "image": "studio"
+      },
+      {
+        "number": 5,
+        "label": "A BETTER RECOMMENDATION",
+        "title": "Help a buyer make one decision",
+        "body": "Choose a product question you can test yourself. Give AI your dated specifications and observations, then review the comparison before publishing. Keep missing facts visible. If you use affiliate links, explain the relationship and verify the program permits the placement you plan to use.",
+        "link": {
+          "text": "Read the affiliate comparison guide",
+          "url": "https://aisidehustle.cc/guides/affiliate-marketing-with-ai"
+        },
+        "image": "testing"
+      }
+    ],
+    "closing": "What are you trying this week? Reply with the task and the person it would help. One sentence is enough.",
+    "author": "Ashley Kays Rabbitt",
+    "description": "Make one handoff easier, scope a clear offer, check the costs, and help a buyer make one decision.",
+    "publishedDate": "2026-12-07"
+  }
+];
+
+export const newsletterMeta = [
+  ['/newsletter', 'The weekly newsletter', 'Read AI Side Hustle’s weekly ideas, practical AI workflows and small buyer experiments.'],
+  ...issues.map(issue => ['/newsletter/' + issue.issueDate, issue.title, issue.description]),
+];

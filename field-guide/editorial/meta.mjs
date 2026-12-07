@@ -1,9 +1,11 @@
+import { newsletterMeta } from '../newsletter/issues.mjs';
 import { portfolioMeta } from './portfolio-proof.mjs';
 import { quoteDeskMeta } from './quote-desk.mjs';
 import { articles, reviews } from './stories.mjs';
 import { directoryMeta } from './opportunities.mjs';
 import { startMeta, storiesMeta } from './first-week.mjs';
 export const magazineMeta = [
+  ...newsletterMeta,
   portfolioMeta,
   startMeta, storiesMeta, quoteDeskMeta,
   ...directoryMeta,
