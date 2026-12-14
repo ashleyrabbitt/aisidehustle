@@ -1,6 +1,72 @@
 // Keep issue dates and copy aligned with the finalized newsletter. Newest issue first.
 export const issues = [
   {
+    "issueDate": "2026-12-14",
+    "title": "Make something a customer can use twice",
+    "introduction": "Hi there, before the holiday rush takes over, I want to give you a different way to judge a side hustle idea: would someone use what you made a second time? This week, try one small product, one practical service, or one tiny game. Keep the first version simple enough to learn from.",
+    "items": [
+      {
+        "number": 1,
+        "label": "THIS WEEK'S EXPERIMENT",
+        "title": "Turn a stock-count workaround into a product",
+        "body": "Ask a market seller how they counted stock at their last event. With fictional inventory, make a sheet for opening stock, sales, damage and closing stock. Check the totals by hand and give them a blank copy and a completed example. Watch them use it without coaching. Ask whether they would use it again at their next market.",
+        "link": {
+          "text": "Follow the digital-product test",
+          "url": "https://aisidehustle.cc/guides/test-a-digital-product"
+        },
+        "image": "market"
+      },
+      {
+        "number": 2,
+        "label": "A SERVICE TO TRY",
+        "title": "Make one interview do more work",
+        "body": "Offer to turn a business owner's recurring customer question into an FAQ and two short posts. Use an authorized interview, keep the source notes, and get the owner to approve facts and images. Agree on one revision before quoting. After publication, ask whether the owner actually uses the FAQ in customer replies.",
+        "link": {
+          "text": "See the content-package guide",
+          "url": "https://aisidehustle.cc/guides/sell-a-content-package"
+        },
+        "image": "florist"
+      },
+      {
+        "number": 3,
+        "label": "BUILDING PRACTICE",
+        "title": "Build a two-minute café game",
+        "body": "In Roblox Studio, start with one room, two drink orders, a timer and a restart button. Ask AI to suggest test cases for the timer, then test them yourself. Watch five people play without instructions and note who voluntarily restarts. Improve the core loop before spending money on more assets.",
+        "link": {
+          "text": "Try the small-game walkthrough",
+          "url": "https://aisidehustle.cc/guides/build-a-small-game"
+        },
+        "image": "studio"
+      },
+      {
+        "number": 4,
+        "label": "EXPLORE PAID PROJECTS",
+        "title": "Find a project that fits a skill you already have",
+        "body": "If you prefer client work to building a product, look at AI evaluation and data-labeling projects. Pick a category that matches your real experience. Read the original employer listing before applying, confirm location and eligibility, and check whether the work is still open. Listed rates and hours are not guaranteed.",
+        "link": {
+          "text": "Explore the remote AI project directory",
+          "url": "https://aisidehustle.cc/guides/paid-remote-ai-projects"
+        },
+        "image": "testing"
+      },
+      {
+        "number": 5,
+        "label": "JAN 04 + 11 · FREE WORKSHOP",
+        "title": "Build your first version with me",
+        "body": "Two Mondays to a Side Hustle meets January 4 and 11, 2027, from 7–9 p.m. Eastern, on Zoom or in West Palm Beach. Both sessions are free; no card is required. Software and hosting costs are separate. Request a place for both Mondays; I confirm availability by email.",
+        "link": {
+          "text": "Request a free workshop place",
+          "url": "https://wealthexperiment.live/two-mondays/#register"
+        },
+        "image": "hero"
+      }
+    ],
+    "closing": "By Friday, pick one of these ideas and write down what would count as a second use. If you try it, tell me what surprised you. I'd love to hear what you learn.",
+    "author": "Ashley Kays Rabbitt",
+    "description": "A stock-count template experiment, a reusable content service, a tiny game, remote AI projects and a free January workshop.",
+    "publishedDate": "2026-12-14"
+  },
+  {
     "issueDate": "2026-12-07",
     "title": "Make one useful thing before January.",
     "introduction": "Hi there, December can get busy, so I want to keep this week's experiment small. You do not need to build an entire business before the new year. Make one thing a real person can judge, ask a good question, and use the answer to decide what to do next.",
