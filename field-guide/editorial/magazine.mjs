@@ -7,6 +7,7 @@ import { newsletter } from '../content.mjs';
 
 export { articles, reviews };
 const art = {
+  'build-an-ai-ready-side-hustle-offer':['florist','A florist working through a quote brief','ai-content-agency'],
   'affiliate-marketing-with-ai':['testing','Two microphones and test notes on a mint worktable','affiliate-marketing','amazon-associates'],
   'build-a-small-game':['games','A game designer testing a pixel-art platformer','indie-game-dev','roblox-devex'],
   'get-paid-for-clipping':['studio','A video editor working at a home studio','ai-video-production','content-rewards'],
@@ -18,7 +19,7 @@ const art = {
 const storyUrl = s => '/guides/'+s.slug;
 const reviewUrl = r => '/program-reviews/'+r.slug;
 const photo = (name,alt,priority=false) => `<img src="/studio-assets/${name}.webp" alt="${e(alt)}" width="${priority?1344:900}" height="${priority?896:600}" ${priority?'fetchpriority="high"':'loading="lazy"'}>`;
-const featured = [articles[0],articles[1],articles[2]];
+const featured = [articles.find(a=>a.slug==='build-an-ai-ready-side-hustle-offer'),articles[0],articles[1]];
 const arrow = '<span aria-hidden="true">↗</span>';
 const flag = name => '<span class="overline">'+e(name)+'</span>';
 const guideCard = s => `<article class="story-card"><a href="${storyUrl(s)}"><div class="story-photo">${photo(...art[s.slug].slice(0,2))}</div><div class="story-copy">${flag(s.category)}<h3>${e(s.title)}</h3><p>${e(s.description)}</p></div></a></article>`;
@@ -53,7 +54,7 @@ function calculator(){
 export function articlePage(s){
   const [im,alt,idea,review]=art[s.slug], url=storyUrl(s);
   const sidebar=`<aside class="read-side"><b>In this guide</b>${s.sections.map((x,i)=>`<a href="#section-${i+1}">${e(x.title)}</a>`).join('')}<a href="/side-hustles/${idea}">Open the playbook →</a></aside>`;
-  return shell(url,s.title,s.description,`<div class="ed-wrap"><a class="crumb" href="/guides">← All guides</a><div class="article-intro"><div>${flag(s.category)}<h1>${e(s.title)}</h1><p>${e(s.description)}</p><small>AI Side Hustle · ${date}</small></div><figure>${photo(im,alt)}</figure></div><div class="read-grid">${sidebar}<article class="read-body">${s.sections.map((x,i)=>`<section id="section-${i+1}"><h2>${e(x.title)}</h2>${x.paragraphs.map(p=>'<p>'+e(p)+'</p>').join('')}</section>`).join('')}${s.slug==='measure-ai-time-savings'?calculator():''}${sources(s.sources)}<div class="read-next">${button('/start/'+idea,'Start my plan')}${review?'<a href="/program-reviews/'+review+'">Read the program review →</a>':''}</div></article></div></div>`,im,{article:true});
+  return shell(url,s.title,s.description,`<div class="ed-wrap"><a class="crumb" href="/guides">← All guides</a><div class="article-intro"><div>${flag(s.category)}<h1>${e(s.title)}</h1><p>${e(s.description)}</p><small>AI Side Hustle · ${s.published?'<time datetime="2026-12-16">December 16, 2026</time>':date}</small></div><figure>${photo(im,alt)}</figure></div><div class="read-grid">${sidebar}<article class="read-body">${s.sections.map((x,i)=>`<section id="section-${i+1}"><h2>${e(x.title)}</h2>${x.paragraphs.map(p=>'<p>'+e(p)+'</p>').join('')}</section>`).join('')}${s.slug==='measure-ai-time-savings'?calculator():''}${sources(s.sources)}<div class="read-next">${button('/start/'+idea,'Start my plan')}${review?'<a href="/program-reviews/'+review+'">Read the program review →</a>':''}</div></article></div></div>`,im,{article:true});
 }
 export function reviewPage(r) {
   const story=articles.find(a=>art[a.slug][3]===r.slug);
