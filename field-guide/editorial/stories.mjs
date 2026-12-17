@@ -168,9 +168,7 @@ export const articles = [
       "title": "Use the CLEAR checklist",
       "paragraphs": [
         "Context: state the customer, goal, fit and prerequisites. Legibility: publish information in readable text with meaningful headings and links. Evidence: use attributable, dated examples; label estimates or unknowns. Alternatives and limitations: state pricing basis, scope, exclusions, cancellation and when another option is better. Responsible action: explain what happens after an enquiry and require approval before a commitment.",
-        "A fictional 
-];
-50 product-launch review might deliver a one-page critique and three recommendations, not implementation, lead generation or guaranteed sales. Explain what the buyer supplies and when you confirm availability."
+        "A fictional USD 150 product-launch review might deliver a one-page critique and three recommendations, not implementation, lead generation or guaranteed sales. Explain what the buyer supplies and when you confirm availability."
       ]
     },
     {
