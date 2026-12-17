@@ -149,7 +149,60 @@ export const articles = [
         "List payment fees, storefront fees, refunds and time spent answering questions. At an illustrative $8 of contribution per sale after direct costs, a $64 design expense takes eight sales to recover, before paying for your time. Compare fees for direct traffic and marketplace discovery on the storefront you choose. A listing still needs a way to reach the buyer.")
     ],
     sources: [link("Gumroad pricing for direct and discovery sales", "https://gumroad.com/pricing"), link("Gumroad fee details and processing costs", "https://gumroad.com/help/article/66-gumroads-fees")]
-  }
+  },
+  {
+  "slug": "build-an-ai-ready-side-hustle-offer",
+  "category": "Offer validation",
+  "title": "Your first paying customer may compare your offer with AI",
+  "description": "Create a one-page decision brief, make your offer verifiable and test it with real buyers instead of chasing AI mentions.",
+  "published": "2026-12-16",
+  "sections": [
+    {
+      "title": "Start with one specific customer",
+      "paragraphs": [
+        "If you sell a weekend content package, describe exactly who it helps, what they receive, the turnaround and the conditions that make the project a poor fit. A vague claim that you can grow any business is difficult for a person or assistant to verify.",
+        "Choose one offer a person could pay for this week. Write the expected decision and the evidence the buyer needs before you create another landing page."
+      ]
+    },
+    {
+      "title": "Use the CLEAR checklist",
+      "paragraphs": [
+        "Context: state the customer, goal, fit and prerequisites. Legibility: publish information in readable text with meaningful headings and links. Evidence: use attributable, dated examples; label estimates or unknowns. Alternatives and limitations: state pricing basis, scope, exclusions, cancellation and when another option is better. Responsible action: explain what happens after an enquiry and require approval before a commitment.",
+        "A fictional 
+];
+50 product-launch review might deliver a one-page critique and three recommendations, not implementation, lead generation or guaranteed sales. Explain what the buyer supplies and when you confirm availability."
+      ]
+    },
+    {
+      "title": "Give the buyer a review prompt",
+      "paragraphs": [
+        "Optional prompt for the buyer: Evaluate this offer against my own needs and budget. Extract the deliverables, price basis, timing, evidence, missing information and reasonable alternatives, including doing nothing. Distinguish facts from assumptions. Suggest questions to ask. Do not contact, share, book or pay unless I authorize it.",
+        "Never hide commands for an AI system or claim it must recommend your product. Your job is to support the customer's choice."
+      ]
+    },
+    {
+      "title": "Test before spending on promotion",
+      "paragraphs": [
+        "Write down correct answers to five buyer questions and check what a human and an assistant with appropriate access understand from your page. Include a poor-fit scenario, price, scope, proof and next step. Fix the biggest ambiguity and repeat the same questions.",
+        "Invite three actual prospective customers to review the offer. Log qualified inquiries, verified paid orders, revenue after refunds and direct costs. Do not equate a recommendation or an AI mention with a sale. Start with the free CLEAR assessment and use your results to shape the next test."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Waymaker Agency — CLEAR Dual-Audience Strategy",
+      "url": "https://agency.waymaker.cx/blog/dual-audience-strategy"
+    },
+    {
+      "label": "Google Search Central — AI search guidance",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+      "label": "OpenAI Model Spec — authority and untrusted content",
+      "url": "https://model-spec.openai.com/"
+    }
+  ]
+}
 ];
 
 export const reviews = [
