@@ -1,6 +1,72 @@
 // Keep issue dates and copy aligned with the finalized newsletter. Newest issue first.
 export const issues = [
   {
+    "issueDate": "2026-12-21",
+    "title": "Build a January offer without losing your holiday",
+    "introduction": "Hi there, this is a busy week. Rather than build a whole business before Christmas, give yourself one quiet hour to prepare a useful January offer. Start with a task you know how to check, and leave the rest of the week for life.",
+    "items": [
+      {
+        "number": 1,
+        "label": "THIS WEEK'S EXPERIMENT",
+        "title": "Prepare a January reset kit",
+        "body": "Choose a local service business and make a fictional one-page January reopening kit: approved hours, a customer FAQ and a follow-up checklist. Spend 15 minutes on scope, 30 on a sample and 15 checking it. Ask one relevant owner after the holiday which part would save them work. Do not send anything on their behalf.",
+        "link": {
+          "text": "Plan your first offer",
+          "url": "https://aisidehustle.cc/tools/first-offer"
+        },
+        "image": "market"
+      },
+      {
+        "number": 2,
+        "label": "BUILDING PRACTICE",
+        "title": "Make a tiny client resource library",
+        "body": "Use the Lovable planning exercise to group six public resources and three preparation tasks on one screen. Test search and keyboard navigation before sharing. Use fictional content, check your account's credits and publishing settings, and avoid private uploads.",
+        "link": {
+          "text": "Try the resource-library tutorial",
+          "url": "https://aisidehustle.cc/guides/lovable-pocket-products"
+        },
+        "image": "studio"
+      },
+      {
+        "number": 3,
+        "label": "REUSABLE AI SKILL",
+        "title": "Keep your quality checklist with your sample",
+        "body": "Try the sample-building skill with a fictional appointment reminder. Check the instructions, the booking link and the final copy before handing it over. The library includes instructions you can paste into a chat or import into a compatible assistant.",
+        "link": {
+          "text": "Explore the client-project skill library",
+          "url": "https://aisidehustle.cc/workflow-library"
+        },
+        "image": "florist"
+      },
+      {
+        "number": 4,
+        "label": "CHECK THE ECONOMICS",
+        "title": "Price the finished job, not the first draft",
+        "body": "Compare two similar jobs from intake to approval. Count tool costs, revisions and checking time alongside drafting. Use the calculator with your own numbers; saved minutes alone do not establish income.",
+        "link": {
+          "text": "Calculate the actual hourly return",
+          "url": "https://aisidehustle.cc/guides/measure-ai-time-savings"
+        },
+        "image": "testing"
+      },
+      {
+        "number": 5,
+        "label": "JAN 04 + 11 · FREE LIVE WORKSHOP",
+        "title": "Build a first version with me",
+        "body": "Two Mondays to a Side Hustle meets January 4 and 11, 2027, 7–9 p.m. Eastern, on Zoom or in West Palm Beach. Both sessions are free; software and hosting costs are separate. Request a place and I will confirm availability by email.",
+        "link": {
+          "text": "Request a free workshop place",
+          "url": "https://wealthexperiment.live/two-mondays/#register"
+        },
+        "image": "hero"
+      }
+    ],
+    "closing": "My goal for you this week is one clear offer and a little breathing room. Reply with the person you want to help and the task you want to make easier. Happy holidays, Ashley",
+    "author": "Ashley Kays",
+    "description": "A one-hour January offer test, a resource-library tutorial, a reusable AI skill, a cost check and a free January workshop.",
+    "publishedDate": "2026-12-21"
+  },
+  {
     "issueDate": "2026-12-14",
     "title": "Make something a customer can use twice",
     "introduction": "Hi there, before the holiday rush takes over, I want to give you a different way to judge a side hustle idea: would someone use what you made a second time? This week, try one small product, one practical service, or one tiny game. Keep the first version simple enough to learn from.",
