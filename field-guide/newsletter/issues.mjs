@@ -62,7 +62,7 @@ export const issues = [
       }
     ],
     "closing": "By Friday, pick one of these ideas and write down what would count as a second use. If you try it, tell me what surprised you. I'd love to hear what you learn.",
-    "author": "Ashley Kays Rabbitt",
+    "author": "Ashley Kays",
     "description": "A stock-count template experiment, a reusable content service, a tiny game, remote AI projects and a free January workshop.",
     "publishedDate": "2026-12-14"
   },
@@ -128,7 +128,7 @@ export const issues = [
       }
     ],
     "closing": "What task would you love to make easier for someone? Reply with the task and who it helps. I'd love to hear what you are trying.",
-    "author": "Ashley Kays Rabbitt",
+    "author": "Ashley Kays",
     "description": "A three-hour buyer experiment, a florist quote brief, a first service pilot, and the free January workshop.",
     "publishedDate": "2026-12-07"
   },
@@ -194,7 +194,7 @@ export const issues = [
       }
     ],
     "closing": "What are you trying this week? Reply with the task and the person it would help. One sentence is enough.",
-    "author": "Ashley Kays Rabbitt",
+    "author": "Ashley Kays",
     "description": "Make one handoff easier, scope a clear offer, check the costs, and help a buyer make one decision.",
     "publishedDate": "2026-12-07"
   }
