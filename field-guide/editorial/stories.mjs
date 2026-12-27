@@ -200,7 +200,70 @@ export const articles = [
       "url": "https://model-spec.openai.com/"
     }
   ]
-}
+},
+  {
+    "slug": "three-books-first-ai-listing-service",
+    "category": "Reselling",
+    "title": "Three books to help you price your first AI listing service",
+    "description": "A vintage seller has ten jackets and no time to list them. Find the job worth paying for, draft a sample and check whether a $90 test makes sense for both of you.",
+    "published": "2026-12-26",
+    "sections": [
+      {
+        "title": "The best clue is on the back of the chair",
+        "paragraphs": [
+          "Picture a Saturday market just before closing. A seller has ten denim jackets draped over the back of a folding chair. You ask when they’ll go online. “I’ve taken the photos twice,” she says. “They’re still sitting on my phone.”",
+          "You could offer to use AI to write ten descriptions. Before you name a price, find out what happened between the camera roll and the storefront. Each of these books can help you answer a different question about this little business. Pick the one that gets you past the decision you’re facing today."
+        ]
+      },
+      {
+        "title": "1. The Mom Test by Rob Fitzpatrick",
+        "paragraphs": [
+          "Read this one if people keep telling you they love your idea and nobody has asked for an invoice. Fitzpatrick gives you a way to learn from a conversation even when the other person is being very polite.",
+          "Try asking, “Can you show me the last jacket you actually listed?” Follow the photos, notes and measurements from the first shot to the live listing. Ask where she stopped the last time she tried to do a batch. What did she have to go back and get?",
+          "Suppose the problem turns out to be matching each set of photos to the right size tag and measurements. Faster writing still leaves her sorting through ten nearly identical blue jackets. A numbered photo sheet with a checked description beside each item could be worth paying for. Find out whether she already has a numbering system before inventing one."
+        ]
+      },
+      {
+        "title": "2. Inside the Box by David Epstein",
+        "paragraphs": [
+          "Epstein explores how constraints can help people solve a creative problem. Try a tight one here. You have twenty minutes to make a single sample, zero access to the shop account and permission to use only the facts the seller supplies.",
+          "Practice with this fictional record. “J07. Blue denim jacket. Tag M. Chest laid flat 21 inches. Faint mark on left cuff. Fabric label missing. Photo group J07.”",
+          "Give AI the record and this instruction. “Draft a title and a description under 45 words. Keep the item code and measurements exactly as supplied. Mention wear. After the description, list facts the seller needs to confirm. Leave out any claim about age, brand or fabric composition.”",
+          "A sample might read, “J07 · Blue denim jacket, tagged M. Chest laid flat 21 inches. Faint mark on the left cuff. Fabric label missing.” Check every word against the record and every photo against the code. Ask the seller what she’d change before posting. If she spends longer fixing the sample than writing her own, you’ve learned something valuable for the price of twenty minutes."
+        ]
+      },
+      {
+        "title": "3. Think Again by Adam Grant",
+        "paragraphs": [
+          "Grant’s book is a good companion for the moment you’ve grown attached to a number. Say you’re convinced you could do ten listings for $90 in an hour. Write down what would change your mind, then time the parts you’re tempted to leave out.",
+          "Here’s an illustrative first batch. You spend 30 minutes finding the customer and agreeing on scope, 40 matching photos, 50 drafting and checking descriptions, and 30 making corrections and sending the file. That’s 150 minutes. With $5 of direct costs, you have $85 left, or $34 per hour before other overhead and taxes.",
+          "An extra hour hunting for measurements takes that figure down to about $24.29. If your minimum is $30 per hour, the same $90 fee and $5 cost leave you 170 minutes in total. You have twenty minutes of room for surprises."
+        ]
+      },
+      {
+        "title": "Offer one batch and leave room for a no",
+        "paragraphs": [
+          "Try this wording with a seller who has the problem. “For $90 I’ll match ten numbered photo sets to your notes and deliver ten checked listing drafts by Friday. You provide measurements and condition details. One round of corrections is included. You approve prices and publish. Would you like to try a batch?”",
+          "The seller has a calculation to make, too. Ask how much time she normally spends getting ten items online and what she could do with that time. A shop with thin margins might prefer a reusable photo checklist. If she passes, ask which part she’d keep.",
+          "On Friday, record the minutes you worked, the amount collected and the number of drafts she could publish without a correction. A second paid batch at a price that works for both of you is a good reason to keep going."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Rob Fitzpatrick, The Mom Test",
+        "url": "https://www.momtestbook.com/"
+      },
+      {
+        "label": "David Epstein, Inside the Box",
+        "url": "https://davidepstein.com/inside-the-box/"
+      },
+      {
+        "label": "Adam Grant, Think Again",
+        "url": "https://www.penguinrandomhouse.com/books/607660/think-again-by-adam-grant/9781984878106/"
+      }
+    ]
+  }
 ];
 
 export const reviews = [

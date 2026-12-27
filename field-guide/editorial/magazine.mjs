@@ -14,7 +14,8 @@ const art = {
   'faceless-video-channel':['studio','A video editing station with a microphone','faceless-youtube-channel','youtube-partner-program'],
   'sell-a-content-package':['hero','A creator setting up a product shoot','ai-content-agency'],
   'measure-ai-time-savings':['market','A market seller checking a restock worksheet','automation-consultant'],
-  'test-a-digital-product':['florist','A florist working through a quote brief','etsy-digital-downloads','monetise']
+  'test-a-digital-product':['florist','A florist working through a quote brief','etsy-digital-downloads','monetise'],
+  'three-books-first-ai-listing-service':['market','A market seller checking a restock worksheet','ai-reseller-operator']
 };
 const storyUrl = s => '/guides/'+s.slug;
 const reviewUrl = r => '/program-reviews/'+r.slug;
@@ -52,9 +53,12 @@ function calculator(){
   return `<section class="calc"><h2>Compare your hourly earnings</h2><p>Use a completed job or try the example below. Include sales, revisions and checking time in both estimates.</p><form id="rate-form"><div class="calc-grid">${inputs.map(([n,t,v])=>`<label>${t}<input required type="number" min="${['before','after'].includes(n)?'0.01':'0'}" step="any" name="${n}" value="${v}"></label>`).join('')}</div><button class="ed-button solid">Calculate</button><output aria-live="polite">Example before tax and overhead: $28.00/hr before AI and $44.67/hr with AI.</output></form><script defer src="/studio-assets/earnings.js"></script></section>`;
 }
 export function articlePage(s){
+  const publication = s.published
+    ? `<time datetime="${e(s.published)}">${new Date(s.published).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>`
+    : date;
   const [im,alt,idea,review]=art[s.slug], url=storyUrl(s);
   const sidebar=`<aside class="read-side"><b>In this guide</b>${s.sections.map((x,i)=>`<a href="#section-${i+1}">${e(x.title)}</a>`).join('')}<a href="/side-hustles/${idea}">Open the playbook →</a></aside>`;
-  return shell(url,s.title,s.description,`<div class="ed-wrap"><a class="crumb" href="/guides">← All guides</a><div class="article-intro"><div>${flag(s.category)}<h1>${e(s.title)}</h1><p>${e(s.description)}</p><small>AI Side Hustle · ${s.published?'<time datetime="2026-12-16">December 16, 2026</time>':date}</small></div><figure>${photo(im,alt)}</figure></div><div class="read-grid">${sidebar}<article class="read-body">${s.sections.map((x,i)=>`<section id="section-${i+1}"><h2>${e(x.title)}</h2>${x.paragraphs.map(p=>'<p>'+e(p)+'</p>').join('')}</section>`).join('')}${s.slug==='measure-ai-time-savings'?calculator():''}${sources(s.sources)}<div class="read-next">${button('/start/'+idea,'Start my plan')}${review?'<a href="/program-reviews/'+review+'">Read the program review →</a>':''}</div></article></div></div>`,im,{article:true});
+  return shell(url,s.title,s.description,`<div class="ed-wrap"><a class="crumb" href="/guides">← All guides</a><div class="article-intro"><div>${flag(s.category)}<h1>${e(s.title)}</h1><p>${e(s.description)}</p><small>AI Side Hustle · ${publication}</small></div><figure>${photo(im,alt)}</figure></div><div class="read-grid">${sidebar}<article class="read-body">${s.sections.map((x,i)=>`<section id="section-${i+1}"><h2>${e(x.title)}</h2>${x.paragraphs.map(p=>'<p>'+e(p)+'</p>').join('')}</section>`).join('')}${s.slug==='measure-ai-time-savings'?calculator():''}${sources(s.sources)}<div class="read-next">${button('/start/'+idea,'Start my plan')}${review?'<a href="/program-reviews/'+review+'">Read the program review →</a>':''}</div></article></div></div>`,im,{article:true,datePublished:s.published,dateModified:s.published});
 }
 export function reviewPage(r) {
   const story=articles.find(a=>art[a.slug][3]===r.slug);
