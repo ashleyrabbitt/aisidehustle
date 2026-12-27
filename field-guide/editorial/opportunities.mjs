@@ -59,6 +59,33 @@ export function pocketProductsPage() {
   return shell(path,title,description,body,'bakery-preorders',{style:directoryStyle});
 }
 
+const winterProjects = [
+  {
+    "title": "AI Data Quality Rater – United States",
+    "label": "RWS TrainAI · Remote · Miami listed among eligible locations, state restrictions apply",
+    "summary": "Evaluate search results and media for relevance. No prior experience required. Expect a training assessment and a commitment of 10–20 hours weekly. Practice by comparing two results for a local search and explaining which one best matches the request.",
+    "detail": "Starting at $15.75 per hour. Estimate whether you can fit at least ten hours into your week before taking the assessment.",
+    "url": "https://jobs.lever.co/rws/b9b1b466-3df3-4ed8-9c6c-9fd894ce2369",
+    "action": "Check the RWS TrainAI posting"
+  },
+  {
+    "title": "English (United States) Quality Control Specialist – Project Lyra",
+    "label": "Welo Data · Remote · US East or West Coast",
+    "summary": "Compare AI replies and edit them for accuracy, grammar and cultural fit. This project calls for a linguistics background and language review experience, with roughly 20 hours a week. Bring a short writing sample showing how a change in phrasing changes meaning.",
+    "detail": "The listing quotes $48.40 per hour. Try revising a confusing sentence two ways and explain which version better fits the reader.",
+    "url": "https://jobs.lever.co/weloglobal/a515846c-c24e-47c6-8bca-af5001d99457",
+    "action": "Check the Welo Data posting"
+  },
+  {
+    "title": "Maps Visual Design Relevance Rater – English (US)",
+    "label": "Welo Data · Remote · United States, single project round",
+    "summary": "Review mobile map legibility, framing and location suggestions. Requires professional design experience, an iPhone, a computer and an active Gmail account with Google Maps history. Read the activity-sharing consent terms before deciding whether to participate.",
+    "detail": "$29 per hour listed for this project. Try marking three readability problems on a fictional map. Explain what each one would cost a person trying to navigate.",
+    "url": "https://jobs.lever.co/weloglobal/be05020e-7877-40a0-82ae-49df79a3ac0a",
+    "action": "Check the Welo Data posting"
+  }
+];
+
 const featured = [
   {label:'TELUS Digital · United States · Independent contractor',title:'Content Reviewer',summary:'Check whether search results and AI-generated answers are relevant and supported by reliable sources.',detail:'Professional English, a computer and smartphone, and three consecutive years of U.S. residency are required. Pay is task-based and volume varies.',url:'https://jobs.telusdigital.com/jobs/18017466',action:'View the content reviewer opening'},
   {label:'Welo Data · United States · Freelance',title:'Crux — Video and Audio Raters',summary:'Review short-form media, label search queries and evaluate whether audio and video match the viewer’s intent.',detail:'The project is for English-language evaluators familiar with short-form video and digital media trends.',url:'https://jobs.lever.co/weloglobal/d78f3ff9-8d1d-452b-9981-2a6302c46b3b',action:'View the video and audio project'},
@@ -67,9 +94,11 @@ const featured = [
 
 export function remoteWorkPage(openings = []) {
   const [path,title,description] = directoryMeta[0];
+  const otherOpenings = openings.filter(item => !winterProjects.some(project => project.url === item.url));
   const body = `<header class="ed-wrap directory-head"><h1>Find remote work</h1><p>Explore paid projects in search evaluation, media and language work. Check the hiring location, equipment and schedule before applying directly with the employer.</p></header>
-  ${openings.length ? '<section class="ed-wrap directory-section"><h2>Current freelance openings at Welo Data and Welo Global</h2>'+cards(openings)+'</section>' : ''}
-  <section class="ed-wrap directory-section"><h2>Inside three remote projects</h2><p>Employer listings checked <time datetime="2026-11-23">November 23, 2026</time>. Check the application page for current availability and terms.</p>${cards(featured)}</section>
+  <section class="ed-wrap directory-section"><h2>Three AI projects to try</h2><p>Employer applications checked <time datetime="2026-12-26">December 26, 2026</time>. Try the practice task on each card to see which role fits.</p>${cards(winterProjects)}</section>
+  ${otherOpenings.length ? '<section class="ed-wrap directory-section"><h2>Current freelance openings at Welo Data and Welo Global</h2>'+cards(otherOpenings)+'</section>' : ''}
+  <section class="ed-wrap directory-section"><h2>Earlier project examples</h2><p>Employer listings checked <time datetime="2026-11-23">November 23, 2026</time>. Some roles may have closed. Check the employer’s application page for current terms.</p>${cards(featured)}</section>
   <section class="ed-wrap directory-section"><h2>Keep looking</h2><p><a href="https://jobs.lever.co/weloglobal">Browse Welo Global’s job board</a> or <a href="https://jobs.telusdigital.com/pages/ai-community">explore the TELUS Digital AI Community</a>. For a broader mix of roles, <a href="https://jobcoach.cc/jobs-and-opportunities/">visit JobCoach’s jobs and opportunities category</a>.</p></section>`;
   return shell(path,title,description,body,'studio',{style:directoryStyle});
 }
