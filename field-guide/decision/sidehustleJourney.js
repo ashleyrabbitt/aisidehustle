@@ -69,7 +69,31 @@ export function journeyEvent(event, hustle = '', step) {
   } catch { /* Offline or blocked measurement never blocks work. */ }
 }
 
-export function matcherBrowser(rank, track) {
+// Runs after ranking. Keep the recommendation optional and the visitor's answers local.
+export function launchLabNextStep(matches, { skills, budget }) {
+  const samples = new Map([
+    ['digital-products-empire', [/\b(templates?|digital (products?|downloads?)|worksheets?|workbooks?|spreadsheets?)\b/i,
+      'Give a seller one spreadsheet row to fill in for their next order. Where do they hesitate?']],
+    ['etsy-digital-downloads', [/\b(printables?|templates?|digital downloads?|worksheets?)\b/i,
+      'Ask one buyer to print your chart at home. What would make them use it again?']],
+    ['rainy-day-activity-packs', [/\b(printables?|worksheets?|activity packs?|puzzles?)\b/i,
+      'Ask a parent to try one printable activity. Which instruction needs an example?']],
+    ['online-courses', [/\b(online courses?|lesson plans?|workbooks?)\b/i,
+      'Give one learner a short exercise. Can they finish it without your help?']],
+    ['domain-expertise-courses', [/\b(online courses?|lesson plans?|checklists?)\b/i,
+      'Ask a colleague to follow your checklist. Which step needs a demonstration?']],
+  ]);
+  const fit = matches.find(({ item }) => samples.get(item.id)?.[0].test(skills));
+  if (!fit) return null;
+  const id = fit.item.id;
+  return {
+    id, sample: samples.get(id)[1],
+    lesson: 'https://aisidehustle.cc/digital-products/lesson-one?placement=live_matcher_lesson',
+    course: Number(budget) >= 97 ? 'https://aisidehustle.cc/digital-products?placement=live_matcher_launch_lab' : null,
+  };
+}
+
+export function matcherBrowser(rank, track, nextStep) {
   const form = document.getElementById('match-form');
   const data = JSON.parse(document.getElementById('match-data').textContent);
   const result = document.getElementById('match-results');
@@ -79,6 +103,7 @@ export function matcherBrowser(rank, track) {
     event.preventDefault(); if (!form.reportValidity()) return;
     const prefs = Object.fromEntries(new FormData(form));
     const matches = rank(data, prefs);
+    const lab = nextStep(matches, prefs);
     result.replaceChildren();
     for (const [i, { item, reasons, tradeoffs }] of matches.entries()) {
       const card = node('article', '', 'hustle-card');
@@ -95,7 +120,20 @@ export function matcherBrowser(rank, track) {
         try { sessionStorage.setItem('ash-match-handoff', JSON.stringify({id:item.id,hours:prefs.hours})); } catch { /* User can enter it manually. */ }
       });
       const guide = node('a', 'Read the guide', 'card-link'); guide.href = '/side-hustles/' + item.id;
-      links.append(start, guide); card.append(links); result.append(card);
+      links.append(start, guide);
+      if (lab?.id === item.id) {
+        const trial = node('aside', '', 'match-trial');
+        const lesson = node('a', 'Try the first lesson free →', 'card-link');
+        lesson.href = lab.lesson;
+        trial.append(node('p', lab.sample), lesson);
+        if (lab.course) {
+          const course = node('a', 'Explore Launch Lab · $97 once →', 'card-link');
+          course.href = lab.course;
+          trial.append(node('p', 'Set a price and run a 14-day buyer test with the eight-lesson course.'), course);
+        }
+        card.append(trial);
+      }
+      card.append(links); result.append(card);
     }
     document.getElementById('match-result-section').hidden = false;
     status.textContent = 'Three options to compare. Check the tradeoffs before choosing.';
@@ -106,13 +144,17 @@ export function matcherBrowser(rank, track) {
 }
 
 export const JOURNEY_STYLES = `
+.match-trial{margin:12px 0 20px;padding:16px;background:var(--mist,#eff5ec);border-radius:10px}
+.match-results .match-trial p{margin:0;line-height:1.45}
+.match-trial .card-link{display:inline-flex;align-items:center;min-height:44px;margin:0;text-decoration:underline;text-underline-offset:3px}
+
 .match-form{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--panel);max-width:900px}.match-form fieldset{border:0;padding:0;min-width:0}.match-form legend{font-size:24px;font-weight:800;margin-bottom:24px}.journey-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}.journey-fields .wide{grid-column:1/-1}.match-form .actions{margin-top:26px}.match-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0 60px}.match-results h3{font-size:23px;margin:12px 0}.match-results h4{margin:18px 0 6px}.match-results ul{padding-left:20px;color:#c1d0c8;font-size:14px;margin:4px 0 14px}.match-results li+li{margin-top:8px}.match-results .actions{margin-top:auto}.match-facts{width:100%;border-block:1px solid var(--line);padding:14px 0;margin:0}.match-facts dt{font-size:12px;color:var(--muted)}.match-facts dd{margin:0 0 10px;font-size:15px}.journey-section{margin:28px 0;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel);scroll-margin-top:20px}.journey-section h2{margin-top:0}.journey-section .journey-fields label{margin-top:0}.journey-section>label{margin:18px 0}.journey-section .small{margin-bottom:20px}.journey-section textarea{resize:vertical}.journey-section .actions{margin:16px 0}.journey-nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}.journey-nav a{padding:8px 12px;border:1px solid var(--line);border-radius:30px;text-decoration:none;font-size:13px}.prospect-card{padding:20px 0;border-top:1px solid var(--line)}.prospect-card h3{font-size:18px;margin:0 0 16px;overflow-wrap:anywhere}.prospect-card label{margin-top:12px}.prospect-summary{display:flex;flex-wrap:wrap;gap:10px}.prospect-summary span{padding:8px 12px;border:1px solid #365747;border-radius:8px;font-size:13px}.hustle-page .plan-fields+.journey-section{margin-top:24px}.journey-section input[type=date]{min-width:0}.journey-status{min-height:24px;color:#8dd9b4;font-size:14px}.hustle-page .checklist strong{color:#6ee7b7;font-size:13px;display:block;margin-bottom:5px}.hustle-page .copy-area{min-height:150px}
 @media(max-width:960px){.match-results{grid-template-columns:1fr}.match-results .hustle-card{display:block}.match-results .actions{margin-top:20px}.match-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.match-facts dd{margin:0}}@media(max-width:600px){.journey-fields{grid-template-columns:1fr}.journey-fields .wide{grid-column:auto}.match-form,.journey-section{padding:20px}.hustle-page .journey-nav a{font-size:12px}.hustle-page .actions .btn{max-width:100%;white-space:normal}.starter-shell{min-width:0}.starter-shell>div{min-width:0}}
 `;
 
 export function matcherBody(categories) {
   const data = catalog.map(({id,title,description,category,difficulty,timeCommitment,startupCost,skills}) => ({id,title,description,category,difficulty,timeCommitment,startupCost,skills}));
-  return `<div class="wrap"><section class="hustle-hero"><div><p class="eyebrow">SIDE HUSTLE MATCHER</p><h1>Which side hustle fits your week?</h1><p class="lede">Find three side hustles to compare, with honest tradeoffs and a practical path to your first customer.</p><p class="small">Free · No account · About two minutes</p></div><aside class="hustle-note"><h2>How the match works</h2><ol><li>Tell us what you can bring.</li><li>Compare three starting points.</li><li>Make one small offer and test it.</li></ol></aside></section><nav class="decision-links" aria-label="Other ways to choose"><a href="/shortlist">Compare by customer access →</a><a href="/work-style">Explore my work style →</a></nav><form id="match-form" class="match-form"><fieldset id="match-fields" disabled><legend>What works for you right now?</legend><div class="journey-fields"><label class="wide">Skills you would like to use<input name="skills" maxlength="160" placeholder="For example: writing, research, design" required></label><label>Weekly hours available<select name="hours"><option value="3">3 hours</option><option value="5" selected>5 hours</option><option value="10">10 hours</option><option value="20">20 hours</option><option value="40">40 hours</option></select></label><label>Maximum setup budget (USD)<select name="budget"><option value="0">$0 — use what I have</option><option value="100" selected>Up to $100</option><option value="300">Up to $300</option><option value="1000">Up to $1,000</option></select></label><label>Experience in this kind of work<select name="experience"><option value="beginner">Beginner</option><option value="intermediate">Some experience</option><option value="advanced">Experienced</option></select></label><label>Preferred type of work<select name="category"><option value="">Open to different kinds</option>${Object.entries(categories).map(([id,title])=>`<option value="${e(id)}">${e(title)}</option>`).join('')}</select></label></div><div class="actions"><button type="submit" class="btn">Find my three starting points →</button><a href="/side-hustles">Browse all ideas</a></div></fieldset></form><p id="match-status" class="journey-status" role="status"></p><p class="small">Matches use the catalog’s skills, experience, and estimated costs and time. They are starting hypotheses, not verified demand or income predictions. When nothing fits every preference, we show the closest options and their tradeoffs. Answers stay in this page; we count the matching action without collecting your answers.</p><noscript><p>Enable JavaScript to get matches, or <a href="/side-hustles">compare all opportunities</a>.</p></noscript><section id="match-result-section" hidden aria-labelledby="match-result-heading"><h2 id="match-result-heading" tabindex="-1">Three possibilities. One small next step.</h2><div id="match-results" class="match-results"></div>${workingSessionCta("assessment_results")}</section></div><script type="application/json" id="match-data">${JSON.stringify(data).replace(/</g,'\\u003c')}</script><script>(${matcherBrowser.toString()})(${rankHustles.toString()},${journeyEvent.toString()});</script>`;
+  return `<div class="wrap"><section class="hustle-hero"><div><p class="eyebrow">SIDE HUSTLE MATCHER</p><h1>Which side hustle fits your week?</h1><p class="lede">Find three side hustles to compare, with honest tradeoffs and a practical path to your first customer.</p><p class="small">Free · No account · About two minutes</p></div><aside class="hustle-note"><h2>How the match works</h2><ol><li>Tell us what you can bring.</li><li>Compare three starting points.</li><li>Make one small offer and test it.</li></ol></aside></section><nav class="decision-links" aria-label="Other ways to choose"><a href="/shortlist">Compare by customer access →</a><a href="/work-style">Explore my work style →</a></nav><form id="match-form" class="match-form"><fieldset id="match-fields" disabled><legend>What works for you right now?</legend><div class="journey-fields"><label class="wide">Skills you would like to use<input name="skills" maxlength="160" placeholder="For example: writing, research, design" required></label><label>Weekly hours available<select name="hours"><option value="3">3 hours</option><option value="5" selected>5 hours</option><option value="10">10 hours</option><option value="20">20 hours</option><option value="40">40 hours</option></select></label><label>Maximum setup budget (USD)<select name="budget"><option value="0">$0 — use what I have</option><option value="100" selected>Up to $100</option><option value="300">Up to $300</option><option value="1000">Up to $1,000</option></select></label><label>Experience in this kind of work<select name="experience"><option value="beginner">Beginner</option><option value="intermediate">Some experience</option><option value="advanced">Experienced</option></select></label><label>Preferred type of work<select name="category"><option value="">Open to different kinds</option>${Object.entries(categories).map(([id,title])=>`<option value="${e(id)}">${e(title)}</option>`).join('')}</select></label></div><div class="actions"><button type="submit" class="btn">Find my three starting points →</button><a href="/side-hustles">Browse all ideas</a></div></fieldset></form><p id="match-status" class="journey-status" role="status"></p><p class="small">Matches use the catalog’s skills, experience, and estimated costs and time. They are starting hypotheses, not verified demand or income predictions. When nothing fits every preference, we show the closest options and their tradeoffs. Answers stay in this page; we count the matching action without collecting your answers.</p><noscript><p>Enable JavaScript to get matches, or <a href="/side-hustles">compare all opportunities</a>.</p></noscript><section id="match-result-section" hidden aria-labelledby="match-result-heading"><h2 id="match-result-heading" tabindex="-1">Three possibilities. One small next step.</h2><div id="match-results" class="match-results"></div>${workingSessionCta("assessment_results")}</section></div><script type="application/json" id="match-data">${JSON.stringify(data).replace(/</g,'\\u003c')}</script><script>(${matcherBrowser.toString()})(${rankHustles.toString()},${journeyEvent.toString()},${launchLabNextStep.toString()});</script>`;
 }
 
 export function customerWorkspaceFields() {
