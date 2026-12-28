@@ -266,6 +266,62 @@ export const articles = [
         "url": "https://www.penguinrandomhouse.com/books/607660/think-again-by-adam-grant/9781984878106/"
       }
     ]
+  },
+  {
+    "slug": "sell-a-booking-comparison-sheet",
+    "category": "Spreadsheet services",
+    "title": "Which Saturday booking would you take?",
+    "description": "Build a two-row pricing sheet for a balloon decorator. Test it on a $90 pickup and a $150 installation, then offer to adapt it for one real business.",
+    "published": "2026-12-28",
+    "sections": [
+      {
+        "title": "The smaller quote can win",
+        "paragraphs": [
+          "A decorator has one Saturday left. A customer wants a balloon garland ready for pickup. Another wants an arch installed across town. The second invoice is $60 larger. Which one should get the slot?",
+          "Try the fictional jobs below. The pickup takes three hours, including messages and packing. The installation takes six after loading, driving and setup. Both leave $60 after direct costs. If the goal is money per working hour, pickup wins. If the goal is total dollars left this Saturday, they tie."
+        ]
+      },
+      {
+        "title": "1. Give AI four inputs",
+        "paragraphs": [
+          "Ask for a blank sheet first. You can try this without sharing a customer name, address or invoice.",
+          "“Give me spreadsheet headers for job, price, direct costs and total labor hours. Add dollars left and dollars per labor hour. Leave results blank if an input is missing. Flag zero hours. Use cell references so I can change the quote. Show me how you would test each formula.”",
+          "Use one row per job. For hours, count the time of every person whose labor the remainder must cover. If you already deducted a paid helper’s wage in direct costs, count only your own hours to estimate your own return. Keep those definitions consistent between bookings."
+        ]
+      },
+      {
+        "title": "2. Check the formulas by hand",
+        "paragraphs": [
+          "In row 1 use columns A through F for job, quoted price, direct costs, labor hours, dollars left and hourly return. Put the pickup on row 2. Format columns B, C, E and F as currency. Enter hours as numbers, so 90 minutes is 1.5.",
+          "Copy the two result cells down to row 3 for the installation. The hourly figure is a comparison before shared overhead and taxes. It cannot tell you how much of the invoice you can take home."
+        ]
+      },
+      {
+        "title": "3. Try to break the sheet",
+        "paragraphs": [
+          "Start with the $150 installation. Erase the hours. The result should go blank. Enter zero hours and check for a warning. Then enter six hours again and change the direct costs to $160. A negative $10 remainder should stay visible.",
+          "Now reset the direct costs to $90. What would you need to quote to match the pickup’s hourly return? Guess before opening the answer."
+        ]
+      },
+      {
+        "title": "4. Put the sample in front of a decorator",
+        "paragraphs": [
+          "Ask, “How did you decide between your last two weekend jobs?” Listen for a hidden task. A decorator might mention the return trip to collect a rented frame. Add that time to the example and show how the decision changes.",
+          "Offer one limited project. “I’ll adapt this sheet to your costs, compare two past jobs with you and leave you a blank version for your next quote. Would you like a price for that?” Agree on payment, edits and delivery before taking on custom work.",
+          "If the owner already prices accurately and only struggles with available dates, a pricing sheet solves the wrong problem. Learn what makes the calendar hard to manage before building anything else."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "More practice with earnings before overhead and taxes",
+        "url": "/guides/measure-ai-time-savings"
+      },
+      {
+        "label": "Test a digital product with one buyer",
+        "url": "/guides/test-a-digital-product"
+      }
+    ]
   }
 ];
 
