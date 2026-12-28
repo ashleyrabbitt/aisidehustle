@@ -56,7 +56,7 @@ export const articles = [
   {
     slug: "get-paid-for-clipping",
     category: "Clipping",
-    title: "How to price your first video clip",
+    title: "How to get paid for clipping videos",
     description: "Compare a fixed editing fee with a campaign that pays for verified views. Use a real editing brief to find your break-even point.",
     sections: [
       section("Choose who pays",
@@ -68,9 +68,12 @@ export const articles = [
         "Suppose a campaign offers $2 per thousand eligible views, its creator fee is 10%, and you want $18 for one hour of work. You need 10,000 eligible views for $18 after that fee, assuming approval, sufficient budget and no other costs. A $10 per-clip cap would make the target unreachable. Replace every assumption with the campaign’s current numbers.",
         "Count researching campaigns, pitching, waiting through revisions and managing uploads in your time log. An editing job with a smaller headline price can yield more per hour when the buyer pays an agreed amount on acceptance."),
       section("Run a three-clip trial",
-        "Choose one authorized source and set a time ceiling. Record minutes per cut, approved submissions, eligible views and actual payouts. After three clips, compare cash received per hour with your own minimum. If the economics fail, use a permitted portfolio sample to pitch a fixed-price edit, or leave that campaign.")
+        "Choose one authorized source and set a time ceiling. Record minutes per cut, approved submissions, eligible views and actual payouts. After three clips, compare cash received per hour with your own minimum. If the economics fail, use a permitted portfolio sample to pitch a fixed-price edit, or leave that campaign."),
+      section("What would you deliver for a fixed fee?",
+        "For example, agree on one approved 20-second excerpt, edited vertical video, captions and one correction. If a $45 direct job takes 90 minutes and costs $3 to deliver, $42 remains, or $28 an hour before tax. Include time to find the buyer. Agree on a deposit or payment milestone before cutting the full recording.",
+        "Try this with your own recording. At 00:00 ask whether a mug fits under a brewer. At 00:03 show the gap. At 00:12 show the measured height and leave the last frame readable until 00:20. Export a version with sound off and check whether a stranger can answer the question.")
     ],
-    sources: [clipTerms, ftc, link("YouTube on reviewing automatic captions", "https://support.google.com/youtube/answer/6373554")]
+    sources: [clipTerms, link("Follow the 20-second product video tutorial","/guides/ai-product-video"), ftc, link("YouTube on reviewing automatic captions", "https://support.google.com/youtube/answer/6373554")]
   },
   {
     slug: "faceless-video-channel",
@@ -270,7 +273,7 @@ export const reviews = [
   {
     slug: "roblox-devex", name: "Roblox Developer Exchange", verdict: "Promising for game makers with returning players",
     description: "A way for eligible creators to exchange Earned Robux for money. The useful early signal for a new game is whether players return on their own.",
-    evidence: "Roblox reports more than 42,000 DevEx participants and a median of roughly $1,500 received in the twelve months ending June 30, 2026, among participating creators. Roblox describes millions of creators monetizing on the platform overall. Its published standard exchange rate yields $114 for 30,000 eligible Earned Robux at that rate.",
+    evidence: "Roblox reports more than 42,000 DevEx participants and a median of roughly $1,500 received in the twelve months ending June 30, 2026, among participating creators. Roblox describes millions of creators monetizing on the platform overall. For DevEx, you need at least 30,000 Earned Robux, age 13 or older, a verified email, portal account, tax forms and compliance with Roblox rules. At the standard rate of $0.0038, 30,000 eligible Earned Robux convert to $114. Older balances and certain eligible purchases in qualifying games have different rates.",
     unknown: "The reported median excludes creators who never reach DevEx and does not deduct development costs. We did not find a first-time developer’s probability of earning back their hours in the cited material.",
     test: "Build one playable loop. Track completed rounds, voluntary replays and returns on the following day. When you introduce a purchase, track eligible earnings and development hours separately.",
     stop: "Hold additional spending if players keep leaving before the first meaningful choice. Fix that moment and repeat the test before purchasing art or promotion.",
@@ -288,7 +291,7 @@ export const reviews = [
   {
     slug: "monetise", name: "Iman Gadzhi’s Monetise", verdict: "Test demand before paying for training",
     description: "A paid digital-product training and AI software bundle. This review examines the public US offer and terms. We did not enroll or audit purchaser accounts.",
-    evidence: "The offer reviewed on November 18, 2026 displayed $1,995 and listed course material, software and support. The seller describes continued support for up to three years under conditions. The US terms give the core Monetise purchase a seven-day refund window, beginning at the first payment for installment plans.",
+    evidence: "The US offer checked on December 27, 2026 displayed $1,995 and listed course material, software and support. The advertised guarantee offers continued support under conditions for up to three years. It does not promise a cash return. The US terms give the core Monetise purchase a seven-day refund window, beginning at the first payment for installment plans.",
     unknown: "The seller presents testimonials and performance claims. We could not verify median net profit across all purchasers, including people who made no sales, or a cohort-level recovery rate after expenses. There is insufficient evidence here to estimate your likelihood of a profit.",
     test: "Interview three prospective buyers, build a sample and offer it at a real price first. If your contribution after variable expenses is $20 per sale, recovering a $1,995 course fee alone requires 100 sales. Identify the exact obstacle a paid lesson or tool would help you solve.",
     stop: "Defer the purchase if your decision depends on earning back the fee promptly. Get the exact SKU, access duration, total installment cost and refund deadline in writing before checkout.",
@@ -297,7 +300,7 @@ export const reviews = [
   {
     slug: "amazon-associates", name: "Amazon Associates US", verdict: "Worth a small trial for buyer-focused publishers",
     description: "A referral program for publishers who can help a reader choose a specific product and send that reader through an eligible link.",
-    evidence: "Amazon publishes category-specific commission rates and its rules for qualifying purchases. A typical referral session gives the visitor up to 24 hours to add a qualifying item to the cart, and certain events close the session sooner. These terms make the economics of a small test measurable.",
+    evidence: "Amazon publishes category-specific commission rates and its rules for qualifying purchases. A typical referral session gives the visitor up to 24 hours to add a qualifying item to the cart, and certain events close the session sooner. For a US example, a $40 qualifying kitchen item at 4.5% would yield $1.80. Ten such orders would yield $18 before costs if all qualify and remain credited. Check the product’s actual category before modeling a sale.",
     unknown: "Amazon’s published rules do not show what a new publisher with your audience will earn. A review page may attract readers who already own the product or who buy later through another route.",
     test: "Publish one original comparison answering a pre-purchase question. Use the required Amazon identification and clearly disclose the relationship near the recommendation. Record outbound clicks, qualifying transactions and settled commissions after returns.",
     stop: "If you have relevant traffic and clicks but few credited purchases, check the audience, product choice, country and links. Compare settled earnings with the hours and cost of maintaining the page before expanding.",
@@ -309,7 +312,14 @@ export const reviews = [
     evidence: "For the full ad-revenue route, YouTube lists 1,000 subscribers plus either 4,000 qualified public watch hours in twelve months or 10 million qualified public Shorts views in ninety days. In eligible countries, lower thresholds unlock selected features earlier. Original tutorials can work without showing the presenter’s face.",
     unknown: "Crossing a threshold triggers a review process. The cited policies provide no median take-home income for new faceless channels. Upload frequency alone offers little evidence that a channel will qualify.",
     test: "Make three original demonstrations for one audience. Track completion, qualified watch time, repeat viewers and production hours. If there is a linked product, account for its income separately from potential ad revenue.",
-    stop: "Pause a format if viewers repeatedly leave before the demonstration begins. Rebuild the opening or demonstrate another problem. A library of interchangeable, minimally varied videos also risks ineligibility under the channel policies.",
-    sources: [youtubeEntry, youtubeRules, link("Features in the expanded YouTube Partner Program", "https://support.google.com/youtube/answer/13429240")]
+    stop: "Pause a format if viewers repeatedly leave before the demonstration begins. Rebuild the opening or demonstrate another problem. YouTube excludes repetitive, mass-produced work from monetization. Disclose realistic altered or synthetic content when required. Using AI to help draft captions alone is different from making a real person appear to say something they never said.",
+    sources: [youtubeEntry, youtubeRules, youtubeDisclosure, link("Features in the expanded YouTube Partner Program", "https://support.google.com/youtube/answer/13429240")]
   }
-];
+].map(review => {
+  if (review.slug !== 'content-rewards') return review;
+  return {
+    ...review,
+    test: 'Check the exact campaign on ContentRewards.com. You must be 18 or older. Save the permitted channels, source rights, tracking window and remaining budget. At an example $2 per 1,000 verified views, 6,000 qualifying views would earn $12 gross and $10.80 after the 10% CPM fee. A $15 gross minimum would leave this example unpaid unless more views qualify. Check approval and settlement before counting the money.',
+    sources: [...review.sources, link('Whop’s separate offer and approval rules', 'https://whop.com/content-rewards-terms-of-service/')]
+  };
+});
